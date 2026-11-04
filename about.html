@@ -4,67 +4,7 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="logo.png">
     <title>Creativer Community — О нас</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root { --bg: #f6f6f6; --bg-card: #ffffff; --bg-card-hover: #f9f9f9; --border: #e0e0e0; --text: #1a1a1a; --text-muted: #555555; --text-light: #808080; --grad: linear-gradient(135deg, #c840a0, #5030c0, #3090d0, #40c080); }
-        body.dark { --bg: #0d0d15; --bg-card: #161622; --bg-card-hover: #1f1f2e; --border: #2a2a3a; --text: #ffffff; --text-muted: #c0c0d0; --text-light: #8080a0; }
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; transition: 0.5s; overflow-x: hidden; }
-        @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        header { background: var(--bg-card); border-bottom: 2px solid var(--border); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-        .logo { font-size: 26px; font-weight: 900; background: var(--grad); background-size: 300% 300%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: gradientMove 10s ease infinite; }
-        .header-right { display: flex; align-items: center; gap: 15px; position: relative; }
-        .menu-btn, .theme-btn, .search-open-btn { background: transparent; border: 2px solid var(--border); color: var(--text); width: 42px; height: 42px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 20px; transition: 0.3s; }
-        .menu-btn:hover, .theme-btn:hover, .search-open-btn:hover { border-color: #5030c0; color: #5030c0; }
-        .dropdown { position: absolute; top: 60px; right: 0; background: var(--bg-card); border: 2px solid var(--border); border-radius: 12px; min-width: 280px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); display: none; z-index: 200; overflow: hidden; }
-        .dropdown.show { display: block; }
-        .dropdown a { display: block; color: var(--text-muted); text-decoration: none; padding: 15px 25px; font-size: 15px; font-weight: bold; border-bottom: 1px solid var(--border); }
-        .dropdown a:hover { background: var(--bg-card-hover); color: var(--text); padding-left: 32px; }
-        .dropdown a.active { background: var(--grad); background-size: 300% 300%; animation: gradientMove 10s ease infinite; color: #ffffff; }
-        .banner { position: relative; padding: 80px 40px; text-align: center; color: #ffffff; overflow: hidden; background: #0d0d15; }
-        .banner-aurora { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
-        .aurora { position: absolute; width: 200%; height: 200%; top: -50%; left: -50%; background: linear-gradient(120deg, transparent 0%, rgba(200, 64, 160, 0.15) 20%, rgba(80, 48, 192, 0.2) 40%, rgba(48, 144, 208, 0.15) 60%, rgba(64, 192, 128, 0.12) 80%, transparent 100%); animation: auroraMove 25s ease-in-out infinite; filter: blur(60px); }
-        .aurora2 { position: absolute; width: 200%; height: 200%; top: -50%; left: -50%; background: linear-gradient(60deg, transparent 0%, rgba(80, 48, 192, 0.15) 30%, rgba(200, 64, 160, 0.12) 50%, rgba(48, 144, 208, 0.18) 70%, transparent 100%); animation: auroraMove2 30s ease-in-out infinite; filter: blur(80px); }
-        @keyframes auroraMove { 0%, 100% { transform: translate(-10%, -10%) rotate(0deg); } 50% { transform: translate(10%, 10%) rotate(5deg); } }
-        @keyframes auroraMove2 { 0%, 100% { transform: translate(10%, 10%) rotate(0deg); } 50% { transform: translate(-10%, -10%) rotate(-5deg); } }
-        .banner h1 { font-size: 56px; font-weight: 900; margin-bottom: 15px; position: relative; z-index: 2; background: linear-gradient(135deg, #ffffff, #e0d0f0, #d0e0ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-        .banner p { font-size: 18px; position: relative; z-index: 2; color: #d0d0e0; }
-        .main { max-width: 1100px; margin: 40px auto; padding: 0 40px; display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
-        .content-block { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 35px; margin-bottom: 25px; position: relative; }
-        .content-block::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--grad); background-size: 300% 300%; animation: gradientMove 10s ease infinite; }
-        .content-block h2 { font-size: 26px; margin-bottom: 20px; }
-        .content-block p { color: var(--text-muted); font-size: 16px; margin-bottom: 15px; }
-        .content-block ul { margin-left: 25px; margin-bottom: 15px; }
-        .content-block ul li { font-size: 16px; color: var(--text-muted); margin-bottom: 8px; }
-        .sidebar-block { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 25px; margin-bottom: 25px; }
-        .sidebar-block h3 { font-size: 18px; margin-bottom: 15px; text-transform: uppercase; padding-bottom: 8px; position: relative; }
-        .sidebar-block h3::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--grad); background-size: 300% 300%; animation: gradientMove 10s ease infinite; }
-        .sidebar-block ul { list-style: none; }
-        .sidebar-block ul li { padding: 10px 0; border-bottom: 1px solid var(--border); }
-        .sidebar-block ul li a { color: var(--text-muted); text-decoration: none; font-size: 15px; }
-        .sidebar-block ul li a:hover { color: var(--text); padding-left: 5px; }
-        footer { background: var(--bg-card); border-top: 2px solid var(--border); color: var(--text-light); text-align: center; padding: 30px; font-size: 14px; margin-top: 60px; position: relative; }
-        footer::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--grad); background-size: 300% 300%; animation: gradientMove 10s ease infinite; }
-        footer .accent { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: bold; }
-        .up-btn { position: fixed; bottom: 30px; right: 30px; background: var(--grad); background-size: 300% 300%; color: #ffffff; border: none; width: 55px; height: 55px; border-radius: 50%; cursor: pointer; font-size: 24px; z-index: 200; opacity: 0; visibility: hidden; }
-        .up-btn.show { opacity: 1; visibility: visible; }
-        .search-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 13, 21, 0.85); backdrop-filter: blur(10px); z-index: 1000; display: none; align-items: flex-start; justify-content: center; padding-top: 120px; }
-        .search-overlay.show { display: flex; }
-        .search-box { background: var(--bg-card); border: 2px solid var(--border); border-radius: 12px; padding: 25px; width: 90%; max-width: 600px; }
-        .search-box input { width: 100%; padding: 15px; font-size: 18px; background: var(--bg); border: 2px solid var(--border); border-radius: 8px; color: var(--text); outline: none; }
-        #search-results { margin-top: 15px; max-height: 400px; overflow-y: auto; }
-        .search-result { display: block; padding: 12px; color: var(--text-muted); text-decoration: none; font-weight: bold; border-radius: 6px; }
-        .search-result:hover { background: var(--bg-card-hover); color: var(--text); }
-        .no-result { padding: 20px; color: var(--text-light); text-align: center; }
-        .search-close { position: absolute; top: 30px; right: 30px; background: transparent; border: 2px solid var(--border); color: var(--text); font-size: 22px; width: 45px; height: 45px; border-radius: 8px; cursor: pointer; }
-        .bug-btn { position: fixed; bottom: 30px; left: 30px; background: var(--bg-card); color: var(--text); border: 2px solid var(--border); width: 50px; height: 50px; border-radius: 50%; font-size: 22px; cursor: pointer; z-index: 900; }
-        .bug-btn:hover { border-color: #e74c3c; }
-        .bug-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 13, 21, 0.8); backdrop-filter: blur(5px); z-index: 3000; display: none; align-items: center; justify-content: center; }
-        .bug-overlay.show { display: flex; }
-        .bug-box { background: var(--bg-card); border: 2px solid var(--border); border-radius: 16px; padding: 40px; width: 90%; max-width: 500px; position: relative; text-align: center; }
-        .bug-box h2 { margin-bottom: 10px; color: var(--text); }
-        .bug-box p { color: var(--text-muted); font-size: 16px; }
-        .bug-close { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
@@ -144,7 +84,7 @@
     <button class="up-btn" id="up-btn" onclick="наверх()">↑</button>
     <div class="search-overlay" id="search-overlay"><button class="search-close" onclick="закрыть_поиск()">✕</button><div class="search-box"><input type="text" id="search-input" placeholder="Поиск по сайту..." oninput="искать()"><div id="search-results"></div></div></div>
     <button class="bug-btn" onclick="открыть_баг()">🐞</button>
-    <div class="bug-overlay" id="bug-overlay"><div class="bug-box" style="text-align: center; padding: 60px 40px;"><button class="bug-close" onclick="закрыть_баг()">✕</button><div style="font-size: 80px; margin-bottom: 20px; opacity: 0.5;">🐞</div><h2 style="color: var(--text);">Раздел в разработке</h2><p style="color: var(--text-muted); font-size: 16px;">Скоро здесь появится форма для отправки баг-репортов. Мы работаем над этим.</p></div></div>
+    <div class="bug-overlay" id="bug-overlay"><div class="bug-box bug-box--center"><button class="bug-close" onclick="закрыть_баг()">✕</button><div class="bug-emoji">🐞</div><h2>Раздел в разработке</h2><p>Скоро здесь появится форма для отправки баг-репортов. Мы работаем над этим.</p></div></div>
     <script>
         function открыть_меню(event) { event.stopPropagation(); document.getElementById("dropdown").classList.toggle("show"); }
         document.addEventListener("click", function(event) { var dropdown = document.getElementById("dropdown"); var menuBtn = document.querySelector(".menu-btn"); if (dropdown && menuBtn && !dropdown.contains(event.target) && !menuBtn.contains(event.target)) { dropdown.classList.remove("show"); } });
