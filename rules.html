@@ -2,19 +2,211 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="logo.png">
     <title>Creativer Community — Правила</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --aurora-cyan: #00f2fe;
+            --aurora-purple: #8a2be2;
+            --bg-dark: #0b0d14;
+            --card-dark: #131722;
+            --text-light: #f0f4f8;
+            --text-muted: #94a3b8;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            transition: background 0.3s, color 0.3s;
+        }
+        header {
+            background: rgba(11, 13, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header-right button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: var(--text-light);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 8px;
+        }
+        .header-right button:hover {
+            background: rgba(0, 242, 254, 0.15);
+            border-color: var(--aurora-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+            transform: translateY(-2px);
+        }
+        .banner {
+            position: relative;
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.25) 0%, rgba(0, 242, 254, 0.1) 45%, transparent 80%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .banner h1 {
+            font-size: 3.2rem;
+            margin: 0 0 15px 0;
+            background: linear-gradient(135deg, #ffffff 30%, var(--aurora-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+        }
+        .banner p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .content-block, .sidebar-block {
+            background: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .content-block h2, .sidebar-block h3 {
+            margin-top: 0;
+            border-bottom: 2px solid;
+            border-image: linear-gradient(90deg, var(--aurora-cyan), transparent) 1;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .content-block ol {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .content-block ol li {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            transition: 0.25s;
+        }
+        .content-block ol li:hover {
+            background: rgba(0, 242, 254, 0.04);
+            border-color: rgba(0, 242, 254, 0.3);
+            transform: translateX(4px);
+        }
+        .content-block ol li strong {
+            display: inline-block;
+            background: rgba(0, 242, 254, 0.12);
+            color: var(--aurora-cyan);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-right: 10px;
+        }
+        .important {
+            color: #ff6b81;
+            font-weight: 600;
+        }
+        .note {
+            background: rgba(138, 43, 226, 0.15);
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            border-left: 4px solid var(--aurora-purple);
+            color: #e2e8f0;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin: 10px 0 18px 0;
+            font-weight: 500;
+        }
+        .content-block p {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid rgba(255, 255, 255, 0.15);
+            padding: 12px 16px;
+            border-radius: 0 10px 10px 0;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin: 0 0 12px 0;
+        }
+        .sidebar-block ul { list-style: none; padding: 0; margin: 0; }
+        .sidebar-block li a {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+        .sidebar-block li a:hover {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--aurora-cyan);
+            padding-left: 16px;
+        }
+        .nav-aurora {
+            color: var(--aurora-cyan) !important;
+            font-weight: 700;
+            background: rgba(0, 242, 254, 0.06);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            margin: 4px 0;
+        }
+        .nav-aurora:hover {
+            background: rgba(0, 242, 254, 0.15) !important;
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
+        }
+        .up-btn, .bug-btn {
+            background: var(--card-dark);
+            border: 1px solid var(--aurora-cyan);
+            color: var(--aurora-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+            transition: 0.3s;
+        }
+        .up-btn:hover, .bug-btn:hover {
+            background: var(--aurora-cyan);
+            color: #000;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.8);
+        }
+        body:not(.dark) { background-color: #f4f7fb; color: #1e293b; }
+        body:not(.dark) header { background: rgba(255, 255, 255, 0.9); }
+        body:not(.dark) .content-block, body:not(.dark) .sidebar-block { background: #ffffff; border-color: #e2e8f0; }
+        body:not(.dark) .banner h1 { background: linear-gradient(135deg, #0f172a 30%, var(--aurora-purple) 100%); -webkit-background-clip: text; }
+        body:not(.dark) .content-block ol li, body:not(.dark) .content-block p { background: #f8fafc; border-color: #e2e8f0; color: #334155; }
+        body:not(.dark) .content-block ol li strong { color: var(--aurora-purple); border-color: rgba(138, 43, 226, 0.3); background: rgba(138, 43, 226, 0.08); }
+        body:not(.dark) .note { color: #1e293b; }
+        body:not(.dark) .important { color: #e11d48; }
+        body:not(.dark) .nav-aurora { color: var(--aurora-purple) !important; border-color: rgba(138, 43, 226, 0.3); }
+    </style>
 </head>
-<body>
+<body class="dark">
     <header>
         <div class="logo">Creativer Community</div>
         <div class="header-right">
             <button class="search-open-btn" onclick="открыть_поиск()">⌕</button>
-            <button class="theme-btn" onclick="переключить_тему()" id="theme-btn">☾</button>
+            <button class="theme-btn" onclick="переключить_тему()" id="theme-btn">☀</button>
             <button class="menu-btn" onclick="открыть_меню(event)">☰</button>
             <div class="dropdown" id="dropdown">
                 <a href="index.html">Главная</a>
+                <a href="aurora.html">✦ Aurora Launcher</a>
                 <a href="about.html">О нас</a>
                 <a href="socials.html">Соц сети</a>
                 <a href="faq.html">FAQ</a>
@@ -30,7 +222,7 @@
     </section>
     <div class="main">
         <div class="main-content">
-            <div class="content-block">
+            <div class="content-block" id="main-rules">
                 <h2>Основные правила</h2>
                 <ol>
                     <li><strong>1.0</strong> Не злоупотребляйте ненормативной лексикой.</li>
@@ -55,7 +247,7 @@
                     <li><strong>2.9</strong> <span class="important">Не распространяйте личную информацию об участниках.</span></li>
                 </ol>
             </div>
-            <div class="content-block">
+            <div class="content-block" id="voice-rules">
                 <h2>Правила голосовых каналов и трибун</h2>
                 <div class="note">Все основные правила так же распространяются на голосовые каналы и трибуны!</div>
                 <ol>
@@ -66,7 +258,7 @@
                     <li><strong>3.4</strong> <span class="important">Не начинайте разговоры на какие-либо недопустимые/запрещённые темы.</span></li>
                 </ol>
             </div>
-            <div class="content-block">
+            <div class="content-block" id="extra-info">
                 <h2>Дополнительная информация</h2>
                 <p><span class="important">Участник всегда обязан знать правила сервера. Незнание правил не освобождает участника от ответственности.</span></p>
                 <p>Участник всегда имеет возможность отстоять свои права. Для этого необходимо связаться с администраторами сервера или написать в МодМейл. Рассмотрение апелляции может занять некоторое время.</p>
@@ -84,6 +276,7 @@
                 <h3>Навигация</h3>
                 <ul>
                     <li><a href="index.html">Главная</a></li>
+                    <li><a href="aurora.html" class="nav-aurora">✦ Aurora Launcher</a></li>
                     <li><a href="about.html">О нас</a></li>
                     <li><a href="socials.html">Соц сети</a></li>
                     <li><a href="faq.html">FAQ</a></li>
@@ -94,9 +287,9 @@
             <div class="sidebar-block">
                 <h3>Быстрые ссылки</h3>
                 <ul>
-                    <li><a href="rules.html">Основные правила</a></li>
-                    <li><a href="rules.html">Голосовые каналы</a></li>
-                    <li><a href="rules.html">Доп. информация</a></li>
+                    <li><a href="#main-rules">Основные правила</a></li>
+                    <li><a href="#voice-rules">Голосовые каналы</a></li>
+                    <li><a href="#extra-info">Доп. информация</a></li>
                 </ul>
             </div>
         </aside>
@@ -110,7 +303,7 @@
         function открыть_меню(event) { event.stopPropagation(); document.getElementById("dropdown").classList.toggle("show"); }
         document.addEventListener("click", function(event) { var dropdown = document.getElementById("dropdown"); var menuBtn = document.querySelector(".menu-btn"); if (dropdown && menuBtn && !dropdown.contains(event.target) && !menuBtn.contains(event.target)) { dropdown.classList.remove("show"); } });
         function переключить_тему() { document.body.classList.toggle("dark"); var btn = document.getElementById("theme-btn"); if (document.body.classList.contains("dark")) { btn.textContent = "☀"; localStorage.setItem("тема", "тёмная"); } else { btn.textContent = "☾"; localStorage.setItem("тема", "светлая"); } }
-        if (localStorage.getItem("тема") === "тёмная") { document.body.classList.add("dark"); document.getElementById("theme-btn").textContent = "☀"; }
+        if (localStorage.getItem("тема") === "светлая") { document.body.classList.remove("dark"); document.getElementById("theme-btn").textContent = "☾"; } else { document.body.classList.add("dark"); document.getElementById("theme-btn").textContent = "☀"; }
         window.addEventListener("scroll", function() { var btn = document.getElementById("up-btn"); if (window.scrollY > 400) { btn.classList.add("show"); } else { btn.classList.remove("show"); } });
         function наверх() { window.scrollTo({ top: 0, behavior: "smooth" }); }
         function открыть_баг() { document.getElementById("bug-overlay").classList.add("show"); }

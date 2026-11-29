@@ -2,19 +2,282 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="logo.png">
     <title>Creativer Community — Подать заявку</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --aurora-cyan: #00f2fe;
+            --aurora-purple: #8a2be2;
+            --bg-dark: #0b0d14;
+            --card-dark: #131722;
+            --text-light: #f0f4f8;
+            --text-muted: #94a3b8;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            overflow: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+        header {
+            background: rgba(11, 13, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header-right button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: var(--text-light);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 8px;
+        }
+        .header-right button:hover {
+            background: rgba(0, 242, 254, 0.15);
+            border-color: var(--aurora-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+            transform: translateY(-2px);
+        }
+        .banner {
+            position: relative;
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.25) 0%, rgba(0, 242, 254, 0.1) 45%, transparent 80%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .banner h1 {
+            font-size: 3.2rem;
+            margin: 0 0 15px 0;
+            background: linear-gradient(135deg, #ffffff 30%, var(--aurora-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+        }
+        .banner p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .apply-wrap {
+            max-width: 820px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .section {
+            background: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .section h2 {
+            margin-top: 0;
+            font-size: 1.6rem;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .section h2 span {
+            background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-text-center, .section-desc, .section-text-center-bottom {
+            text-align: center;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .roles { display: flex; justify-content: center; margin-top: 20px; }
+        .role {
+            background: linear-gradient(145deg, rgba(0, 242, 254, 0.06), rgba(138, 43, 226, 0.08));
+            border: 1px solid rgba(0, 242, 254, 0.35);
+            border-radius: 16px;
+            padding: 25px 35px;
+            text-align: center;
+            max-width: 340px;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.12);
+        }
+        .role-icon { font-size: 2.8rem; display: block; margin-bottom: 10px; }
+        .role h3 { margin: 0 0 8px 0; color: var(--aurora-cyan); font-size: 1.3rem; }
+        .role p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+        .benefit {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 3px solid var(--aurora-purple);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+        }
+        .benefit-icon { font-size: 2.2rem; display: block; margin-bottom: 10px; }
+        .benefit p { margin: 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; }
+        .benefit p strong { color: var(--text-light); }
+        .lists-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+        }
+        .list-box {
+            background: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .list-box h3 {
+            margin-top: 0;
+            color: var(--aurora-cyan);
+            border-bottom: 2px solid;
+            border-image: linear-gradient(90deg, var(--aurora-cyan), transparent) 1;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .list-box ul { list-style: none; padding: 0; margin: 12px 0 0 0; }
+        .list-box ul li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .list-box ul li::before { content: "✦"; position: absolute; left: 0; color: var(--aurora-cyan); font-size: 0.85rem; }
+        .form-desc { text-align: center; color: var(--text-muted); margin-bottom: 25px; font-size: 0.95rem; }
+        .req { color: #ff4757; font-weight: bold; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+        .field { margin-bottom: 18px; display: flex; flex-direction: column; }
+        .field label { font-size: 0.92rem; font-weight: 600; margin-bottom: 8px; color: var(--text-light); }
+        .field input, .field select, .field textarea {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-light);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+        }
+        .field select option { background: #131722; color: #f0f4f8; }
+        .field textarea { min-height: 110px; resize: vertical; }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple));
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+        }
+        .closed-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 13, 20, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .closed-box {
+            background: var(--card-dark);
+            border: 1px solid var(--aurora-cyan);
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.3), 0 0 20px rgba(138, 43, 226, 0.3);
+            border-radius: 20px;
+            padding: 35px 28px;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            animation: popIn 0.3s ease;
+        }
+        .closed-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .closed-box h2 {
+            margin: 0 0 12px 0;
+            font-size: 1.5rem;
+            background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .closed-box p {
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin: 0 0 24px 0;
+            font-size: 0.98rem;
+        }
+        .closed-btn {
+            display: inline-block;
+            padding: 12px 26px;
+            background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple));
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+            transition: 0.3s;
+        }
+        .closed-btn:hover {
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.8);
+            transform: scale(1.04);
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        body:not(.dark) { background-color: #f4f7fb; color: #1e293b; }
+        body:not(.dark) header { background: rgba(255, 255, 255, 0.9); }
+        body:not(.dark) .section, body:not(.dark) .list-box, body:not(.dark) .closed-box { background: #ffffff; border-color: #e2e8f0; }
+        body:not(.dark) .closed-overlay { background: rgba(244, 247, 251, 0.65); }
+    </style>
 </head>
-<body>
+<body class="dark">
     <header>
         <div class="logo">Creativer Community</div>
         <div class="header-right">
             <button class="search-open-btn" onclick="открыть_поиск()">⌕</button>
-            <button class="theme-btn" onclick="переключить_тему()" id="theme-btn">☾</button>
+            <button class="theme-btn" onclick="переключить_тему()" id="theme-btn">☀</button>
             <button class="menu-btn" onclick="открыть_меню(event)">☰</button>
             <div class="dropdown" id="dropdown">
                 <a href="index.html">Главная</a>
+                <a href="aurora.html">✦ Aurora Launcher</a>
                 <a href="about.html">О нас</a>
                 <a href="socials.html">Соц сети</a>
                 <a href="faq.html">FAQ</a>
@@ -30,7 +293,7 @@
         <p>Мы ищем усиление! Хочешь помогать развивать Creativer Community? Заполни заявку на модератора.</p>
     </section>
 
-    <div class="main">
+    <div class="apply-wrap">
         <div class="section">
             <h2>О <span>нас</span></h2>
             <p class="section-text-center"><strong>Creativer Community</strong> это официальный Discord-сервер ютубера Creativer. Мы общаемся, играем вместе на серверах Minecraft и Roblox, проводим ивенты и розыгрыши. Сейчас мы расширяемся и ищем активных ребят в команду.</p>
@@ -62,7 +325,7 @@
             <p class="section-text-center-bottom">Модераторы следят за порядком в текстовых и голосовых каналах, помогают новым участникам и решают конфликты. Мы работаем с людьми без опыта, главное желание. Опыт модерации полезен, но НЕ ОБЯЗАТЕЛЕН.</p>
         </div>
 
-        <div class="section">
+        <div class="section lists-wrap">
             <div class="list-box">
                 <h3>Что от тебя нужно</h3>
                 <ul>
@@ -84,7 +347,9 @@
                 </ul>
             </div>
         </div>
+    </div>
 
+    <div class="apply-wrap" style="margin-top: 0;">
         <div class="section">
             <div class="form-block">
                 <h2>Подай заявку <span>сейчас</span></h2>
@@ -141,40 +406,59 @@
                     <textarea id="почему" placeholder="Почему ты подходишь на роль модератора? Что тебя мотивирует?"></textarea>
                 </div>
 
+                <script src="https://cloudflare.com" async defer></script>
+                <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" style="margin-bottom: 20px;"></div>
+                
                 <button class="submit-btn" onclick="отправить_заявку()">Подать заявку на модератора</button>
                 <div class="message" id="сообщение"></div>
             </div>
         </div>
     </div>
 
+    <div class="closed-overlay">
+        <div class="closed-box">
+            <span class="closed-emoji">🔒</span>
+            <h2>Раздел готов, но пока что закрыт</h2>
+            <p>Набор в команду модераторов временно приостановлен. Следите за новостями в нашем Discord-сервере, чтобы не пропустить открытие заявок!</p>
+            <a href="index.html" class="closed-btn">← Вернуться на главную</a>
+        </div>
+    </div>
+
     <footer><p>© 2026 <span class="accent">Creativer Community</span></p></footer>
     <button class="up-btn" id="up-btn" onclick="наверх()">↑</button>
     <div class="search-overlay" id="search-overlay"><button class="search-close" onclick="закрыть_поиск()">✕</button><div class="search-box"><input type="text" id="search-input" placeholder="Поиск по сайту..." oninput="искать()"><div id="search-results"></div></div></div>
-    
     <button class="bug-btn" onclick="открыть_баг()">🐞</button>
     <div class="bug-overlay" id="bug-overlay"><div class="bug-box bug-box--center"><button class="bug-close" onclick="закрыть_баг()">✕</button><div class="bug-emoji">🐞</div><h2>Раздел в разработке</h2><p>Скоро здесь появится форма для отправки баг-репортов. Мы работаем над этим.</p></div></div>
-
-    <div class="closed-overlay">
-        <div class="closed-box">
-            <span class="icon">🔒</span>
-            <h1>Этот раздел временно <span>закрыт</span></h1>
-            <p>Набор в команду модераторов сейчас приостановлен. Следи за новостями на нашем сервере, чтобы не пропустить открытие!</p>
-            <a href="index.html" class="btn">Вернуться на главную</a>
-        </div>
-    </div>
 
     <script>
         function открыть_меню(event) { event.stopPropagation(); document.getElementById("dropdown").classList.toggle("show"); }
         document.addEventListener("click", function(event) { var dropdown = document.getElementById("dropdown"); var menuBtn = document.querySelector(".menu-btn"); if (dropdown && menuBtn && !dropdown.contains(event.target) && !menuBtn.contains(event.target)) { dropdown.classList.remove("show"); } });
         function переключить_тему() { document.body.classList.toggle("dark"); var btn = document.getElementById("theme-btn"); if (document.body.classList.contains("dark")) { btn.textContent = "☀"; localStorage.setItem("тема", "тёмная"); } else { btn.textContent = "☾"; localStorage.setItem("тема", "светлая"); } }
-        if (localStorage.getItem("тема") === "тёмная") { document.body.classList.add("dark"); document.getElementById("theme-btn").textContent = "☀"; }
+        if (localStorage.getItem("тема") === "светлая") { document.body.classList.remove("dark"); document.getElementById("theme-btn").textContent = "☾"; } else { document.body.classList.add("dark"); document.getElementById("theme-btn").textContent = "☀"; }
         window.addEventListener("scroll", function() { var btn = document.getElementById("up-btn"); if (window.scrollY > 400) { btn.classList.add("show"); } else { btn.classList.remove("show"); } });
         function наверх() { window.scrollTo({ top: 0, behavior: "smooth" }); }
         function открыть_баг() { document.getElementById("bug-overlay").classList.add("show"); }
         function закрыть_баг() { document.getElementById("bug-overlay").classList.remove("show"); }
         
         function отправить_заявку() {
-            // Логика отправки на Flask сервер
+            const msgDiv = document.getElementById("сообщение");
+            const discordId = document.getElementById("discord_id").value.trim();
+            const age = document.getElementById("возраст").value.trim();
+            const time = document.getElementById("время").value;
+            const experience = document.getElementById("опыт_выбор").value;
+            const why = document.getElementById("почему").value.trim();
+
+            if (!discordId) { msgDiv.innerHTML = '<span class="msg-title">Ошибка</span> Пожалуйста, укажите ваш Discord ID.'; msgDiv.className = "message no show"; return; }
+            if (!age) { msgDiv.innerHTML = '<span class="msg-title">Ошибка</span> Пожалуйста, укажите ваш возраст.'; msgDiv.className = "message no show"; return; }
+            if (!time) { msgDiv.innerHTML = '<span class="msg-title">Ошибка</span> Пожалуйста, выберите, сколько времени можете уделять.'; msgDiv.className = "message no show"; return; }
+            if (!experience) { msgDiv.innerHTML = '<span class="msg-title">Ошибка</span> Пожалуйста, выберите, был ли у вас опыт модерации.'; msgDiv.className = "message no show"; return; }
+            if (!why) { msgDiv.innerHTML = '<span class="msg-title">Ошибка</span> Пожалуйста, напишите, почему именно вы подходите.'; msgDiv.className = "message no show"; return; }
+
+            const turnstileResponse = document.querySelector('[name="cf-turnstile-response"]');
+            if (!turnstileResponse || !turnstileResponse.value) { msgDiv.innerHTML = '<span class="msg-title">Ошибка</span> Пожалуйста, подтвердите, что вы не робот.'; msgDiv.className = "message no show"; return; }
+
+            msgDiv.innerHTML = '<span class="msg-title">Успех!</span> Все поля заполнены, капча пройдена. Данные готовы к отправке.';
+            msgDiv.className = "message ok show";
         }
     </script>
     <script src="search.js"></script>

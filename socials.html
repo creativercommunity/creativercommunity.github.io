@@ -2,19 +2,240 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="logo.png">
     <title>Creativer Community — Соц сети</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --aurora-cyan: #00f2fe;
+            --aurora-purple: #8a2be2;
+            --bg-dark: #0b0d14;
+            --card-dark: #131722;
+            --text-light: #f0f4f8;
+            --text-muted: #94a3b8;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            transition: background 0.3s, color 0.3s;
+        }
+        header {
+            background: rgba(11, 13, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header-right button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: var(--text-light);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 8px;
+        }
+        .header-right button:hover {
+            background: rgba(0, 242, 254, 0.15);
+            border-color: var(--aurora-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+            transform: translateY(-2px);
+        }
+        .banner {
+            position: relative;
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.25) 0%, rgba(0, 242, 254, 0.1) 45%, transparent 80%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .banner h1 {
+            font-size: 3.2rem;
+            margin: 0 0 15px 0;
+            background: linear-gradient(135deg, #ffffff 30%, var(--aurora-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+        }
+        .banner p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            align-content: start;
+        }
+        .social-card {
+            background: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 30px 20px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.35s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .social-card .icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            transition: 0.35s;
+        }
+        .social-card:hover .icon {
+            transform: scale(1.1) rotate(-3deg);
+        }
+        .social-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.35rem;
+        }
+        .social-card p {
+            margin: 0 0 22px 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+        .link-text {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: 0.3s;
+        }
+        .social-yt:hover {
+            transform: translateY(-6px);
+            border-color: #ff0000;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.25);
+        }
+        .social-yt:hover .link-text {
+            background: #ff0000;
+            border-color: #ff0000;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+        }
+        .social-tt:hover {
+            transform: translateY(-6px);
+            border-color: #00f2fe;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.25);
+        }
+        .social-tt:hover .link-text {
+            background: linear-gradient(90deg, #00f2fe, #ff0050);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
+        }
+        .social-dc:hover {
+            transform: translateY(-6px);
+            border-color: #5865F2;
+            box-shadow: 0 10px 30px rgba(88, 101, 242, 0.3);
+        }
+        .social-dc:hover .link-text {
+            background: #5865F2;
+            border-color: #5865F2;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(88, 101, 242, 0.7);
+        }
+        .sidebar-block {
+            background: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .sidebar-block h3 {
+            margin-top: 0;
+            border-bottom: 2px solid;
+            border-image: linear-gradient(90deg, var(--aurora-cyan), transparent) 1;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .sidebar-block ul { list-style: none; padding: 0; margin: 0; }
+        .sidebar-block li a {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+        .sidebar-block li a:hover {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--aurora-cyan);
+            padding-left: 16px;
+        }
+        .nav-aurora {
+            color: var(--aurora-cyan) !important;
+            font-weight: 700;
+            background: rgba(0, 242, 254, 0.06);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            margin: 4px 0;
+        }
+        .nav-aurora:hover {
+            background: rgba(0, 242, 254, 0.15) !important;
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
+        }
+        .up-btn, .bug-btn {
+            background: var(--card-dark);
+            border: 1px solid var(--aurora-cyan);
+            color: var(--aurora-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+            transition: 0.3s;
+        }
+        .up-btn:hover, .bug-btn:hover {
+            background: var(--aurora-cyan);
+            color: #000;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.8);
+        }
+        body:not(.dark) { background-color: #f4f7fb; color: #1e293b; }
+        body:not(.dark) header { background: rgba(255, 255, 255, 0.9); }
+        body:not(.dark) .social-card, body:not(.dark) .sidebar-block { background: #ffffff; border-color: #e2e8f0; color: #1e293b; }
+        body:not(.dark) .banner h1 { background: linear-gradient(135deg, #0f172a 30%, var(--aurora-purple) 100%); -webkit-background-clip: text; }
+        body:not(.dark) .social-card .icon { background: #f1f5f9; }
+        body:not(.dark) .nav-aurora { color: var(--aurora-purple) !important; border-color: rgba(138, 43, 226, 0.3); }
+    </style>
 </head>
-<body>
+<body class="dark">
     <header>
         <div class="logo">Creativer Community</div>
         <div class="header-right">
             <button class="search-open-btn" onclick="открыть_поиск()">⌕</button>
-            <button class="theme-btn" onclick="переключить_тему()" id="theme-btn">☾</button>
+            <button class="theme-btn" onclick="переключить_тему()" id="theme-btn">☀</button>
             <button class="menu-btn" onclick="открыть_меню(event)">☰</button>
             <div class="dropdown" id="dropdown">
                 <a href="index.html">Главная</a>
+                <a href="aurora.html">✦ Aurora Launcher</a>
                 <a href="about.html">О нас</a>
                 <a href="socials.html" class="active">Соц сети</a>
                 <a href="faq.html">FAQ</a>
@@ -26,27 +247,27 @@
     <section class="banner">
         <div class="banner-aurora"><div class="aurora"></div><div class="aurora2"></div></div>
         <h1>Соц сети</h1>
-        <p>Подписывайся и следи за новостями</p>
+        <p>Подписывайся на официальные каналы Creativer и следи за всеми новостями</p>
     </section>
     <div class="main">
         <div class="social-grid">
-            <a href="https://www.youtube.com/channel/UCqdYb896cq1uFhDCg_MIEdA" class="social-card" target="_blank">
-                <span class="icon"><svg viewBox="0 0 24 24" width="45" height="45" fill="#ff0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
+            <a href="https://www.youtube.com/channel/UCqdYb896cq1uFhDCg_MIEdA" class="social-card social-yt" target="_blank">
+                <span class="icon"><svg viewBox="0 0 24 24" width="42" height="42" fill="#ff0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
                 <h3>YouTube</h3>
-                <p>Видео, обзоры, стримы и Shorts</p>
-                <span class="link-text">Перейти →</span>
+                <p>Видео, обзоры игр, прямые эфиры и динамичные Shorts</p>
+                <span class="link-text">Перейти на канал →</span>
             </a>
-            <a href="https://tiktok.com/@creativer_by" class="social-card" target="_blank">
-                <span class="icon"><svg viewBox="0 0 24 24" width="45" height="45" fill="#ffffff" style="background: #000; border-radius: 8px; padding: 5px;"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></span>
+            <a href="https://tiktok.com/@creativer_by" class="social-card social-tt" target="_blank">
+                <span class="icon"><svg viewBox="0 0 24 24" width="42" height="42" fill="#ffffff" style="background: #000; border-radius: 10px; padding: 6px;"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></span>
                 <h3>TikTok</h3>
-                <p>Короткие ролики и клипы</p>
-                <span class="link-text">Перейти →</span>
+                <p>Короткие смешные ролики, мемы и яркие клипы по Minecraft</p>
+                <span class="link-text">Открыть профиль →</span>
             </a>
-            <a href="https://discord.gg/632QDuJsQH" class="social-card" target="_blank">
-                <span class="icon"><svg viewBox="0 0 24 24" width="45" height="45" fill="#5865F2"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span>
+            <a href="https://discord.gg/632QDuJsQH" class="social-card social-dc" target="_blank">
+                <span class="icon"><svg viewBox="0 0 24 24" width="42" height="42" fill="#5865F2"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span>
                 <h3>Discord</h3>
-                <p>Общение, ивенты, розыгрыши</p>
-                <span class="link-text">Перейти →</span>
+                <p>Живое общение, регулярные ивенты, конкурсы и розыгрыши призов</p>
+                <span class="link-text">Вступить на сервер →</span>
             </a>
         </div>
         <aside class="sidebar">
@@ -54,6 +275,7 @@
                 <h3>Навигация</h3>
                 <ul>
                     <li><a href="index.html">Главная</a></li>
+                    <li><a href="aurora.html" class="nav-aurora">✦ Aurora Launcher</a></li>
                     <li><a href="about.html">О нас</a></li>
                     <li><a href="socials.html">Соц сети</a></li>
                     <li><a href="faq.html">FAQ</a></li>
@@ -81,7 +303,7 @@
         function открыть_меню(event) { event.stopPropagation(); document.getElementById("dropdown").classList.toggle("show"); }
         document.addEventListener("click", function(event) { var dropdown = document.getElementById("dropdown"); var menuBtn = document.querySelector(".menu-btn"); if (dropdown && menuBtn && !dropdown.contains(event.target) && !menuBtn.contains(event.target)) { dropdown.classList.remove("show"); } });
         function переключить_тему() { document.body.classList.toggle("dark"); var btn = document.getElementById("theme-btn"); if (document.body.classList.contains("dark")) { btn.textContent = "☀"; localStorage.setItem("тема", "тёмная"); } else { btn.textContent = "☾"; localStorage.setItem("тема", "светлая"); } }
-        if (localStorage.getItem("тема") === "тёмная") { document.body.classList.add("dark"); document.getElementById("theme-btn").textContent = "☀"; }
+        if (localStorage.getItem("тема") === "светлая") { document.body.classList.remove("dark"); document.getElementById("theme-btn").textContent = "☾"; } else { document.body.classList.add("dark"); document.getElementById("theme-btn").textContent = "☀"; }
         window.addEventListener("scroll", function() { var btn = document.getElementById("up-btn"); if (window.scrollY > 400) { btn.classList.add("show"); } else { btn.classList.remove("show"); } });
         function наверх() { window.scrollTo({ top: 0, behavior: "smooth" }); }
         function открыть_баг() { document.getElementById("bug-overlay").classList.add("show"); }

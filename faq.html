@@ -2,19 +2,284 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="logo.png">
     <title>Creativer Community — FAQ</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --aurora-cyan: #00f2fe;
+            --aurora-purple: #8a2be2;
+            --bg-dark: #0b0d14;
+            --card-dark: #131722;
+            --text-light: #f0f4f8;
+            --text-muted: #94a3b8;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            transition: background 0.3s, color 0.3s;
+        }
+        header {
+            background: rgba(11, 13, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header-right button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: var(--text-light);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 8px;
+        }
+        .header-right button:hover {
+            background: rgba(0, 242, 254, 0.15);
+            border-color: var(--aurora-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+            transform: translateY(-2px);
+        }
+        .banner {
+            position: relative;
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.25) 0%, rgba(0, 242, 254, 0.1) 45%, transparent 80%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .banner h1 {
+            font-size: 3.2rem;
+            margin: 0 0 15px 0;
+            background: linear-gradient(135deg, #ffffff 30%, var(--aurora-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+        }
+        .banner p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .faq-filter-box {
+            margin-bottom: 20px;
+        }
+        .faq-filter-input {
+            width: 100%;
+            box-sizing: border-box;
+            background: var(--card-dark);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: var(--text-light);
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        .faq-filter-input:focus {
+            border-color: var(--aurora-cyan);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
+        }
+        .faq-item {
+            background: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 3px solid var(--aurora-cyan);
+            border-radius: 14px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+        .faq-item:hover {
+            border-color: var(--aurora-cyan);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 242, 254, 0.15);
+        }
+        .faq-item.open {
+            border-color: var(--aurora-purple);
+            border-left-color: var(--aurora-purple);
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.2);
+        }
+        .faq-question {
+            padding: 18px 22px;
+            font-size: 1.08rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-light);
+            user-select: none;
+        }
+        .plus {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: var(--aurora-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: 0.3s;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+        .faq-item.open .plus {
+            transform: rotate(45deg);
+            background: var(--aurora-purple);
+            border-color: var(--aurora-purple);
+            color: #fff;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+        }
+        .faq-answer-inner {
+            padding: 0 22px 20px 22px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 14px;
+        }
+        .faq-answer-inner a {
+            color: var(--aurora-cyan);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .faq-answer-inner a:hover {
+            text-decoration: underline;
+        }
+        .help-banner {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.08), rgba(138, 43, 226, 0.15));
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .help-banner h3 {
+            margin: 0 0 6px 0;
+            color: var(--text-light);
+        }
+        .help-banner p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .help-btn {
+            display: inline-block;
+            padding: 10px 22px;
+            background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple));
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+            transition: 0.3s;
+        }
+        .help-btn:hover {
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.8);
+            transform: scale(1.03);
+        }
+        .sidebar-block {
+            background: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .sidebar-block h3 {
+            margin-top: 0;
+            border-bottom: 2px solid;
+            border-image: linear-gradient(90deg, var(--aurora-cyan), transparent) 1;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .sidebar-block ul { list-style: none; padding: 0; margin: 0; }
+        .sidebar-block li a {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+        .sidebar-block li a:hover {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--aurora-cyan);
+            padding-left: 16px;
+        }
+        .nav-aurora {
+            color: var(--aurora-cyan) !important;
+            font-weight: 700;
+            background: rgba(0, 242, 254, 0.06);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            margin: 4px 0;
+        }
+        .nav-aurora:hover {
+            background: rgba(0, 242, 254, 0.15) !important;
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
+        }
+        .up-btn, .bug-btn {
+            background: var(--card-dark);
+            border: 1px solid var(--aurora-cyan);
+            color: var(--aurora-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+            transition: 0.3s;
+        }
+        .up-btn:hover, .bug-btn:hover {
+            background: var(--aurora-cyan);
+            color: #000;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.8);
+        }
+        body:not(.dark) { background-color: #f4f7fb; color: #1e293b; }
+        body:not(.dark) header { background: rgba(255, 255, 255, 0.9); }
+        body:not(.dark) .faq-item, body:not(.dark) .sidebar-block, body:not(.dark) .faq-filter-input { background: #ffffff; border-color: #e2e8f0; color: #1e293b; }
+        body:not(.dark) .banner h1 { background: linear-gradient(135deg, #0f172a 30%, var(--aurora-purple) 100%); -webkit-background-clip: text; }
+        body:not(.dark) .faq-question, body:not(.dark) .help-banner h3 { color: #0f172a; }
+        body:not(.dark) .faq-answer-inner a, body:not(.dark) .nav-aurora { color: var(--aurora-purple) !important; }
+    </style>
 </head>
-<body>
+<body class="dark">
     <header>
         <div class="logo">Creativer Community</div>
         <div class="header-right">
             <button class="search-open-btn" onclick="открыть_поиск()">⌕</button>
-            <button class="theme-btn" onclick="переключить_тему()" id="theme-btn">☾</button>
+            <button class="theme-btn" onclick="переключить_тему()" id="theme-btn">☀</button>
             <button class="menu-btn" onclick="открыть_меню(event)">☰</button>
             <div class="dropdown" id="dropdown">
                 <a href="index.html">Главная</a>
+                <a href="aurora.html">✦ Aurora Launcher</a>
                 <a href="about.html">О нас</a>
                 <a href="socials.html">Соц сети</a>
                 <a href="faq.html" class="active">FAQ</a>
@@ -30,33 +295,43 @@
     </section>
     <div class="main">
         <div class="main-content">
-            <div class="faq-item" onclick="открыть_вопрос(this)">
-                <div class="faq-question">Кто такой Creativer?<span class="plus">+</span></div>
-                <div class="faq-answer"><div class="faq-answer-inner">Creativer (настоящее имя Владислав) это белорусский геймер, ютубер и стример. Он начал свой путь в игре KoGaMa в 2018 году и стал одной из самых заметных фигур в русскоязычном сегменте. Сейчас развивает сообщество в Minecraft и Roblox.</div></div>
+            <div class="faq-filter-box">
+                <input type="text" class="faq-filter-input" id="faq-filter" placeholder="🔍 Быстрый поиск по вопросам..." oninput="фильтровать_faq()">
             </div>
             <div class="faq-item" onclick="открыть_вопрос(this)">
-                <div class="faq-question">Где смотреть его видео?<span class="plus">+</span></div>
-                <div class="faq-answer"><div class="faq-answer-inner">На YouTube-канале. Ссылка: <a href="https://www.youtube.com/channel/UCqdYb896cq1uFhDCg_MIEdA" target="_blank">youtube.com</a>. Там обзоры, стримы и Shorts.</div></div>
+                <div class="faq-question"><span>🎮 Кто такой Creativer?</span><span class="plus">+</span></div>
+                <div class="faq-answer"><div class="faq-answer-inner">Creativer (настоящее имя Владислав) — это белорусский геймер, ютубер и стример. Он начал свой путь в игре KoGaMa в 2018 году и стал одной из самых заметных фигур в русскоязычном сегменте. Сейчас развивает сообщество в Minecraft и Roblox.</div></div>
             </div>
             <div class="faq-item" onclick="открыть_вопрос(this)">
-                <div class="faq-question">Что такое Discord-сервер Creativer Community?<span class="plus">+</span></div>
-                <div class="faq-answer"><div class="faq-answer-inner">Это официальный сервер сообщества. Там общаются фанаты, проходят ивенты, розыгрыши и обсуждения. Присоединиться: <a href="https://discord.gg/632QDuJsQH" target="_blank">discord.gg</a>.</div></div>
+                <div class="faq-question"><span>📺 Где смотреть его видео?</span><span class="plus">+</span></div>
+                <div class="faq-answer"><div class="faq-answer-inner">На официальном YouTube-канале. Ссылка: <a href="https://www.youtube.com/channel/UCqdYb896cq1uFhDCg_MIEdA" target="_blank">youtube.com</a>. Там выходят обзоры, прямые эфиры и Shorts.</div></div>
             </div>
             <div class="faq-item" onclick="открыть_вопрос(this)">
-                <div class="faq-question">В какие игры играет Creativer?<span class="plus">+</span></div>
-                <div class="faq-answer"><div class="faq-answer-inner">Основные: KoGaMa (раньше), Minecraft и Roblox (сейчас). Также были видео по Geometry Dash и Super Mario Bros.</div></div>
+                <div class="faq-question"><span>💬 Что такое Discord-сервер Creativer Community?</span><span class="plus">+</span></div>
+                <div class="faq-answer"><div class="faq-answer-inner">Это официальный сервер сообщества. Там общаются подписчики, проходят ивенты, розыгрыши и обсуждения. Присоединиться: <a href="https://discord.gg/632QDuJsQH" target="_blank">discord.gg</a>.</div></div>
             </div>
             <div class="faq-item" onclick="открыть_вопрос(this)">
-                <div class="faq-question">Как попасть на сервер Minecraft?<span class="plus">+</span></div>
-                <div class="faq-answer"><div class="faq-answer-inner">Информация о сервере есть в Discord-сообществе Creativer Community. Зайди на сервер и посмотри канал с информацией.</div></div>
+                <div class="faq-question"><span>🕹️ В какие игры играет Creativer?</span><span class="plus">+</span></div>
+                <div class="faq-answer"><div class="faq-answer-inner">Основные: KoGaMa (раньше), Minecraft и Roblox (сейчас). Также на канале выходили видео по Geometry Dash и Super Mario Bros.</div></div>
             </div>
             <div class="faq-item" onclick="открыть_вопрос(this)">
-                <div class="faq-question">Как связаться с администрацией?<span class="plus">+</span></div>
-                <div class="faq-answer"><div class="faq-answer-inner">Через Discord-сервер. Там есть каналы для обращений и поддержки. Или пиши в личные сообщения модераторам.</div></div>
+                <div class="faq-question"><span>⛏️ Как попасть на сервер Minecraft?</span><span class="plus">+</span></div>
+                <div class="faq-answer"><div class="faq-answer-inner">Вся актуальная информация и IP-адрес сервера находятся в Discord-сообществе Creativer Community. Зайди на сервер и загляни в канал с информацией.</div></div>
             </div>
             <div class="faq-item" onclick="открыть_вопрос(this)">
-                <div class="faq-question">Это официальный сайт?<span class="plus">+</span></div>
-                <div class="faq-answer"><div class="faq-answer-inner">Да, это официальный сайт сообщества Creativer. Он создан для удобства пользователей.</div></div>
+                <div class="faq-question"><span>🛡️ Как связаться с администрацией?</span><span class="plus">+</span></div>
+                <div class="faq-answer"><div class="faq-answer-inner">Через Discord-сервер. Там есть специальные каналы для обращений и поддержки (МодМейл), либо можно написать в личные сообщения модераторам.</div></div>
+            </div>
+            <div class="faq-item" onclick="открыть_вопрос(this)">
+                <div class="faq-question"><span>✅ Это официальный сайт?</span><span class="plus">+</span></div>
+                <div class="faq-answer"><div class="faq-answer-inner">Да, это официальный сайт сообщества Creativer. Он создан командой проекта для удобства участников.</div></div>
+            </div>
+            <div class="help-banner">
+                <div>
+                    <h3>Не нашёл ответ на свой вопрос?</h3>
+                    <p>Задай его напрямую участникам или администрации в нашем Discord!</p>
+                </div>
+                <a href="https://discord.gg/632QDuJsQH" target="_blank" class="help-btn">Спросить в Discord →</a>
             </div>
         </div>
         <aside class="sidebar">
@@ -64,6 +339,7 @@
                 <h3>Навигация</h3>
                 <ul>
                     <li><a href="index.html">Главная</a></li>
+                    <li><a href="aurora.html" class="nav-aurora">✦ Aurora Launcher</a></li>
                     <li><a href="about.html">О нас</a></li>
                     <li><a href="socials.html">Соц сети</a></li>
                     <li><a href="faq.html">FAQ</a></li>
@@ -88,10 +364,18 @@
     <div class="bug-overlay" id="bug-overlay"><div class="bug-box bug-box--center"><button class="bug-close" onclick="закрыть_баг()">✕</button><div class="bug-emoji">🐞</div><h2>Раздел в разработке</h2><p>Скоро здесь появится форма для отправки баг-репортов. Мы работаем над этим.</p></div></div>
     <script>
         function открыть_вопрос(item) { item.classList.toggle("open"); }
+        function фильтровать_faq() {
+            var q = document.getElementById("faq-filter").value.toLowerCase();
+            var items = document.querySelectorAll(".faq-item");
+            items.forEach(function(item) {
+                var text = item.textContent.toLowerCase();
+                item.style.display = text.includes(q) ? "block" : "none";
+            });
+        }
         function открыть_меню(event) { event.stopPropagation(); document.getElementById("dropdown").classList.toggle("show"); }
         document.addEventListener("click", function(event) { var dropdown = document.getElementById("dropdown"); var menuBtn = document.querySelector(".menu-btn"); if (dropdown && menuBtn && !dropdown.contains(event.target) && !menuBtn.contains(event.target)) { dropdown.classList.remove("show"); } });
         function переключить_тему() { document.body.classList.toggle("dark"); var btn = document.getElementById("theme-btn"); if (document.body.classList.contains("dark")) { btn.textContent = "☀"; localStorage.setItem("тема", "тёмная"); } else { btn.textContent = "☾"; localStorage.setItem("тема", "светлая"); } }
-        if (localStorage.getItem("тема") === "тёмная") { document.body.classList.add("dark"); document.getElementById("theme-btn").textContent = "☀"; }
+        if (localStorage.getItem("тема") === "светлая") { document.body.classList.remove("dark"); document.getElementById("theme-btn").textContent = "☾"; } else { document.body.classList.add("dark"); document.getElementById("theme-btn").textContent = "☀"; }
         window.addEventListener("scroll", function() { var btn = document.getElementById("up-btn"); if (window.scrollY > 400) { btn.classList.add("show"); } else { btn.classList.remove("show"); } });
         function наверх() { window.scrollTo({ top: 0, behavior: "smooth" }); }
         function открыть_баг() { document.getElementById("bug-overlay").classList.add("show"); }

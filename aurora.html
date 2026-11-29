@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>Aurora Launcher</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --aurora-cyan: #00f2fe;
+            --aurora-purple: #8a2be2;
+            --bg-dark: #0b0d14;
+            --card-dark: #131722;
+            --text-light: #f0f4f8;
+            --text-muted: #94a3b8;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            transition: background 0.3s, color 0.3s;
+        }
+        header {
+            background: rgba(11, 13, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header-right button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: var(--text-light);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 8px;
+        }
+        .header-right button:hover {
+            background: rgba(0, 242, 254, 0.15);
+            border-color: var(--aurora-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+            transform: translateY(-2px);
+        }
+        .banner {
+            position: relative;
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.25) 0%, rgba(0, 242, 254, 0.1) 45%, transparent 80%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .banner h1 {
+            font-size: 3.2rem;
+            margin: 0 0 15px 0;
+            background: linear-gradient(135deg, #ffffff 30%, var(--aurora-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+        }
+        .banner p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 25px auto;
+        }
+        .hero-btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple));
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+            transition: all 0.3s ease;
+        }
+        .hero-btn:hover {
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.8), 0 0 15px rgba(138, 43, 226, 0.6);
+            transform: scale(1.03);
+        }
+        .content-block, .sidebar-block {
+            background: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .content-block h2, .sidebar-block h3 {
+            margin-top: 0;
+            border-bottom: 2px solid;
+            border-image: linear-gradient(90deg, var(--aurora-cyan), transparent) 1;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 3px solid var(--aurora-cyan);
+            border-radius: 12px;
+            padding: 18px;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            background: rgba(0, 242, 254, 0.04);
+            border-color: var(--aurora-cyan);
+            box-shadow: 0 5px 20px rgba(0, 242, 254, 0.15);
+        }
+        .card h4 {
+            margin: 0 0 8px 0;
+            color: var(--aurora-cyan);
+            font-size: 1.1rem;
+        }
+        .card p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+        .download-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(0,0,0,0.2));
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+        }
+        .badge-soon {
+            background: rgba(138, 43, 226, 0.25);
+            color: #d8b4fe;
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .download-card h4 { margin: 5px 0; font-size: 1.2rem; }
+        .download-card p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 18px; }
+        .btn-disabled {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px dashed rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: not-allowed;
+            transition: 0.3s;
+        }
+        .download-card:hover .btn-disabled {
+            border-color: var(--aurora-purple);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+            color: #fff;
+        }
+        .sidebar-block ul { list-style: none; padding: 0; }
+        .sidebar-block li a {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+        .sidebar-block li a:hover {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--aurora-cyan);
+            padding-left: 16px;
+        }
+        .up-btn, .bug-btn {
+            background: var(--card-dark);
+            border: 1px solid var(--aurora-cyan);
+            color: var(--aurora-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+            transition: 0.3s;
+        }
+        .up-btn:hover, .bug-btn:hover {
+            background: var(--aurora-cyan);
+            color: #000;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.8);
+        }
+        .faq-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .faq-modal-overlay.show { display: flex; }
+        .faq-modal-box {
+            background: var(--card-dark);
+            border: 1px solid var(--aurora-cyan);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.25);
+            border-radius: 16px;
+            padding: 25px;
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            color: var(--text-light);
+            animation: fadeIn 0.2s ease;
+        }
+        .faq-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-light);
+            border-radius: 8px;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .faq-modal-close:hover { background: var(--aurora-cyan); color: #000; }
+        .faq-modal-box h3 { margin-top: 0; color: var(--aurora-cyan); padding-right: 30px; }
+        .faq-modal-box p { color: var(--text-muted); line-height: 1.5; margin-bottom: 0; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        body:not(.dark) { background-color: #f4f7fb; color: #1e293b; }
+        body:not(.dark) header { background: rgba(255, 255, 255, 0.9); }
+        body:not(.dark) .content-block, body:not(.dark) .sidebar-block, body:not(.dark) .faq-modal-box { background: #ffffff; border-color: #e2e8f0; color: #1e293b; }
+        body:not(.dark) .banner h1 { background: linear-gradient(135deg, #0f172a 30%, var(--aurora-purple) 100%); -webkit-background-clip: text; }
+        body:not(.dark) .card { background: #f8fafc; border-color: #e2e8f0; }
+        body:not(.dark) .card h4, body:not(.dark) .faq-modal-box h3 { color: var(--aurora-purple); }
+        body:not(.dark) .download-card { background: #f8fafc; }
+    </style>
+</head>
+<body class="dark">
+    <header>
+        <div class="logo">✦ Aurora Launcher</div>
+        <div class="header-right">
+            <button class="search-open-btn" onclick="открыть_поиск()">⌕</button>
+            <button class="theme-btn" onclick="переключить_тему()" id="theme-btn">☀</button>
+            <button class="menu-btn" onclick="открыть_меню(event)">☰</button>
+            <div class="dropdown" id="dropdown">
+                <a href="index.html" class="active">Главная</a>
+                <a href="about.html">О нас</a>
+                <a href="socials.html">Соц сети</a>
+                <a href="faq.html">FAQ</a>
+                <a href="rules.html">Правила</a>
+                <a href="apply.html">Подать заявку</a>
+            </div>
+        </div>
+    </header>
+    <section class="banner">
+        <div class="banner-aurora"><div class="aurora"></div><div class="aurora2"></div></div>
+        <h1>Aurora Launcher</h1>
+        <p>Добро пожаловать на страницу Aurora Launcher! Читай описание ниже.</p>
+        <a href="#download-section" class="hero-btn">Перейти к загрузке ↓</a>
+    </section>
+    <div class="main">
+        <div class="main-content">
+            <div class="content-block">
+                <h2>Что такое Aurora Launcher?</h2>
+                <p>Мы создаем лаунчер игры Minecraft без вирусов, майнеров и лишней рекламы.</p>
+                <p>Наша цель — сделать запуск любимой игры простым, быстрым и безопасным для каждого.</p>
+            </div>
+            <div class="content-block">
+                <h2>Что там будет</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h4>Создание сервера</h4>
+                        <p>На платформе можно создать свой собственный игровой сервер Minecraft.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Моды и сборки в один клик</h4>
+                        <p>Забудь про ручную установку. Выбирай готовые сборки, шейдеры и моды прямо внутри лаунчера без риска поймать вирус.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Твой уникальный стиль</h4>
+                        <p>Бесплатная установка HD-скинов и плащей. Твой внешний вид будет виден всем игрокам на платформе Aurora.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Система друзей и кланов</h4>
+                        <p>Добавляй друзей, смотри, на каком сервере они сейчас играют, и залетай к ним в катку одной кнопкой.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Максимальный FPS</h4>
+                        <p>Встроенная оптимизация и умное выделение памяти, чтобы Minecraft летал даже на слабых ПК.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="content-block" id="download-section">
+                <h2>Скачать Aurora Launcher</h2>
+                <div class="download-grid">
+                    <div class="download-card">
+                        <span class="badge-soon">В разработке</span>
+                        <h4>Windows</h4>
+                        <p>Windows 10 / 11 (x64)<br>Версия: v0.1-beta</p>
+                        <button class="btn-disabled" disabled>🔒 Скоро доступно</button>
+                    </div>
+                    <div class="download-card">
+                        <span class="badge-soon">Планируется</span>
+                        <h4>macOS</h4>
+                        <p>Intel & Apple Silicon<br>Версия: В очереди</p>
+                        <button class="btn-disabled" disabled>🔒 Скоро доступно</button>
+                    </div>
+                    <div class="download-card">
+                        <span class="badge-soon">Планируется</span>
+                        <h4>Linux</h4>
+                        <p>AppImage / .deb<br>Версия: В очереди</p>
+                        <button class="btn-disabled" disabled>🔒 Скоро доступно</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <aside class="sidebar">
+            <div class="sidebar-block">
+                <h3>Навигация</h3>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="socials.html">Соц сети</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="rules.html">Правила</a></li>
+                    <li><a href="apply.html">Подать заявку</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-block">
+                <h3>Соц сети</h3>
+                <ul>
+                    <li><a href="https://youtube.com" target="_blank">YouTube</a></li>
+                    <li><a href="https://tiktok.com" target="_blank">TikTok</a></li>
+                    <li><a href="https://discord.gg" target="_blank">Discord</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-block">
+                <h3>FAQ — Частые вопросы</h3>
+                <ul>
+                    <li><a href="#" onclick="открыть_faq(event, 0)">Что такое Aurora Launcher?</a></li>
+                    <li><a href="#" onclick="открыть_faq(event, 1)">Безопасен ли лаунчер?</a></li>
+                    <li><a href="#" onclick="открыть_faq(event, 2)">Что за Discord-сервер?</a></li>
+                    <li><a href="#" onclick="открыть_faq(event, 3)">Как попасть на бета-тест?</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+    <footer><p>© 2026 <span class="accent">Aurora Launcher</span></p></footer>
+    <button class="up-btn" id="up-btn" onclick="наверх()">↑</button>
+    <div class="search-overlay" id="search-overlay"><button class="search-close" onclick="закрыть_поиск()">✕</button><div class="search-box"><input type="text" id="search-input" placeholder="Поиск по сайту..." oninput="искать()"><div id="search-results"></div></div></div>
+    <button class="bug-btn" onclick="открыть_баг()">🐞</button>
+    <div class="bug-overlay" id="bug-overlay"><div class="bug-box bug-box--center"><button class="bug-close" onclick="закрыть_баг()">✕</button><div class="bug-emoji">🐞</div><h2>Раздел в разработке</h2><p>Скоро здесь появится форма для отправки баг-репортов. Мы работаем над этим.</p></div></div>
+    <div class="faq-modal-overlay" id="faq-overlay" onclick="закрыть_faq()">
+        <div class="faq-modal-box" onclick="event.stopPropagation()">
+            <button class="faq-modal-close" onclick="закрыть_faq()">✕</button>
+            <h3 id="faq-title"></h3>
+            <p id="faq-text"></p>
+        </div>
+    </div>
+    <script>
+        function открыть_меню(event) { event.stopPropagation(); document.getElementById("dropdown").classList.toggle("show"); }
+        document.addEventListener("click", function(event) { var dropdown = document.getElementById("dropdown"); var menuBtn = document.querySelector(".menu-btn"); if (dropdown && menuBtn && !dropdown.contains(event.target) && !menuBtn.contains(event.target)) { dropdown.classList.remove("show"); } });
+        function переключить_тему() { document.body.classList.toggle("dark"); var btn = document.getElementById("theme-btn"); if (document.body.classList.contains("dark")) { btn.textContent = "☀"; localStorage.setItem("тема", "тёмная"); } else { btn.textContent = "☾"; localStorage.setItem("тема", "светлая"); } }
+        if (localStorage.getItem("тема") === "светлая") { document.body.classList.remove("dark"); document.getElementById("theme-btn").textContent = "☾"; } else { document.body.classList.add("dark"); document.getElementById("theme-btn").textContent = "☀"; }
+        window.addEventListener("scroll", function() { var btn = document.getElementById("up-btn"); if (window.scrollY > 400) { btn.classList.add("show"); } else { btn.classList.remove("show"); } });
+        function наверх() { window.scrollTo({ top: 0, behavior: "smooth" }); }
+        function открыть_баг() { document.getElementById("bug-overlay").classList.add("show"); }
+        function закрыть_баг() { document.getElementById("bug-overlay").classList.remove("show"); }
+        const faqData = [
+            { q: "Что такое Aurora Launcher?", a: "Это современная игровая платформа для Minecraft. Внутри тебя ждут готовые сборки модов, бесплатные HD-скины, плащи, оптимизация FPS и возможность создать свой сервер в пару кликов." },
+            { q: "Безопасен ли лаунчер?", a: "На 100%. Каждый файл, мод и версия игры проходят строгую проверку перед добавлением на платформу. Никаких скрытых майнеров, стиллеров и вирусов." },
+            { q: "Что за Discord-сервер?", a: "Это наше официальное сообщество. Там публикуются дневники разработки, проходят опросы по новым функциям, а также можно пообщаться с создателями и найти тиммейтов." },
+            { q: "Как попасть на бета-тест?", a: "Перейди в раздел «Подать заявку» в верхнем меню или следи за новостями в нашем Discord — скоро мы откроем набор первых тестеров!" }
+        ];
+        function открыть_faq(event, index) {
+            event.preventDefault();
+            document.getElementById("faq-title").textContent = faqData[index].q;
+            document.getElementById("faq-text").textContent = faqData[index].a;
+            document.getElementById("faq-overlay").classList.add("show");
+        }
+        function закрыть_faq() { document.getElementById("faq-overlay").classList.remove("show"); }
+    </script>
+    <script src="search.js"></script>
+</body>
+</html>
