@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>Creativer Community — Команда</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --aurora-cyan: #00f2fe;
+            --aurora-purple: #8a2be2;
+            --c-admin: #ff2a2a;
+            --c-curator: #a855f7;
+            --c-srmod: #6366f1;
+            --c-helper: #38bdf8;
+            --bg-dark: #0b0d14;
+            --card-dark: #131722;
+            --text-light: #f0f4f8;
+            --text-muted: #94a3b8;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            transition: background 0.3s, color 0.3s;
+        }
+        header {
+            background: rgba(11, 13, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header-right button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: var(--text-light);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 8px;
+        }
+        .header-right button:hover {
+            background: rgba(0, 242, 254, 0.15);
+            border-color: var(--aurora-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+            transform: translateY(-2px);
+        }
+        .banner {
+            position: relative;
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.25) 0%, rgba(0, 242, 254, 0.1) 45%, transparent 80%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .banner h1 {
+            font-size: 3.2rem;
+            margin: 0 0 15px 0;
+            background: linear-gradient(135deg, #ffffff 30%, var(--aurora-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+        }
+        .banner p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .staff-category {
+            background: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .role-title-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+            letter-spacing: 0.3px;
+        }
+        .role-title-bar .sep { opacity: 0.5; font-weight: 400; }
+        .bar-admin { background: rgba(255, 42, 42, 0.12); border: 1px solid rgba(255, 42, 42, 0.4); color: var(--c-admin); box-shadow: 0 0 20px rgba(255, 42, 42, 0.2); }
+        .bar-curator { background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.4); color: var(--c-curator); box-shadow: 0 0 20px rgba(168, 85, 247, 0.2); }
+        .bar-srmod { background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.45); color: var(--c-srmod); box-shadow: 0 0 20px rgba(99, 102, 241, 0.25); }
+        .bar-helper { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: var(--c-helper); box-shadow: 0 0 20px rgba(56, 189, 248, 0.2); }
+        .staff-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .staff-row {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-left: 4px solid #fff;
+            border-radius: 14px;
+            padding: 18px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.25s ease;
+        }
+        .staff-row:hover {
+            transform: translateX(6px);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .row-admin { border-left-color: var(--c-admin); }
+        .row-admin:hover { border-color: rgba(255, 42, 42, 0.45); box-shadow: 0 6px 22px rgba(255, 42, 42, 0.15); }
+        .row-curator { border-left-color: var(--c-curator); }
+        .row-curator:hover { border-color: rgba(168, 85, 247, 0.45); box-shadow: 0 6px 22px rgba(168, 85, 247, 0.15); }
+        .row-srmod { border-left-color: var(--c-srmod); }
+        .row-srmod:hover { border-color: rgba(99, 102, 241, 0.45); box-shadow: 0 6px 22px rgba(99, 102, 241, 0.18); }
+        .row-helper { border-left-color: var(--c-helper); }
+        .row-helper:hover { border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 6px 22px rgba(56, 189, 248, 0.15); }
+        .row-info { flex: 1; }
+        .row-top {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .staff-name {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+        .role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .row-admin .role-pill { background: rgba(255, 42, 42, 0.14); color: #ff6b6b; border: 1px solid rgba(255, 42, 42, 0.35); }
+        .row-curator .role-pill { background: rgba(168, 85, 247, 0.14); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
+        .row-srmod .role-pill { background: rgba(99, 102, 241, 0.16); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.4); }
+        .row-helper .role-pill { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+        .staff-bio {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            line-height: 1.5;
+        }
+        .discord-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(88, 101, 242, 0.14);
+            border: 1px solid rgba(88, 101, 242, 0.4);
+            color: #a5b4fc;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.25s;
+        }
+        .discord-tag:hover { background: #5865F2; color: #fff; box-shadow: 0 0 15px rgba(88, 101, 242, 0.6); }
+        @media (max-width: 600px) {
+            .staff-row { flex-direction: column; align-items: flex-start; }
+            .discord-tag { width: 100%; justify-content: center; box-sizing: border-box; }
+        }
+        .sidebar-block {
+            background: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .sidebar-block h3 {
+            margin-top: 0;
+            border-bottom: 2px solid;
+            border-image: linear-gradient(90deg, var(--aurora-cyan), transparent) 1;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .sidebar-block ul { list-style: none; padding: 0; margin: 0; }
+        .sidebar-block li a { display: block; padding: 8px 12px; color: var(--text-muted); text-decoration: none; border-radius: 8px; transition: 0.2s; }
+        .sidebar-block li a:hover { background: rgba(0, 242, 254, 0.1); color: var(--aurora-cyan); padding-left: 16px; }
+        .nav-aurora { color: var(--aurora-cyan) !important; font-weight: 700; background: rgba(0, 242, 254, 0.06); border: 1px solid rgba(0, 242, 254, 0.25); margin: 4px 0; }
+        .join-cta {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            padding: 11px;
+            background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple));
+            color: #fff !important;
+            font-weight: 700;
+            border-radius: 10px;
+            text-decoration: none;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.35);
+            transition: 0.3s;
+        }
+        .join-cta:hover { box-shadow: 0 0 25px rgba(0, 242, 254, 0.7); transform: scale(1.02); }
+        .toast-copy {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--card-dark);
+            border: 1px solid var(--aurora-cyan);
+            color: var(--aurora-cyan);
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.4);
+            z-index: 9999;
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .toast-copy.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .up-btn, .bug-btn { background: var(--card-dark); border: 1px solid var(--aurora-cyan); color: var(--aurora-cyan); box-shadow: 0 0 15px rgba(0, 242, 254, 0.3); transition: 0.3s; }
+        .up-btn:hover, .bug-btn:hover { background: var(--aurora-cyan); color: #000; box-shadow: 0 0 25px rgba(0, 242, 254, 0.8); }
+        body:not(.dark) { background-color: #f4f7fb; color: #1e293b; }
+        body:not(.dark) header { background: rgba(255, 255, 255, 0.9); }
+        body:not(.dark) .staff-category, body:not(.dark) .sidebar-block { background: #ffffff; border-color: #e2e8f0; }
+        body:not(.dark) .staff-row { background: #f8fafc; border-color: #e2e8f0; }
+        body:not(.dark) .banner h1 { background: linear-gradient(135deg, #0f172a 30%, var(--aurora-purple) 100%); -webkit-background-clip: text; }
+        body:not(.dark) .staff-name { color: #0f172a; }
+    </style>
+</head>
+<body class="dark">
+    <header>
+        <div class="logo">Creativer Community</div>
+        <div class="header-right">
+            <button class="search-open-btn" onclick="открыть_поиск()">⌕</button>
+            <button class="theme-btn" onclick="переключить_тему()" id="theme-btn">☀</button>
+            <button class="menu-btn" onclick="открыть_меню(event)">☰</button>
+            <div class="dropdown" id="dropdown">
+                <a href="index.html">Главная</a>
+                <li><a href="aurora.html" class="nav-aurora">✦ Aurora Launcher</a></li>
+                <a href="staff.html" class="active">Команда</a>
+                <a href="about.html">О нас</a>
+                <a href="socials.html">Соц сети</a>
+                <a href="faq.html">FAQ</a>
+                <a href="rules.html">Правила</a>
+                <a href="apply.html">Подать заявку</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="banner">
+        <div class="banner-aurora"><div class="aurora"></div><div class="aurora2"></div></div>
+        <h1>Команда проекта</h1>
+        <p>Администрация и персонал Creativer Community</p>
+    </section>
+
+    <div class="main">
+        <div class="main-content">
+            <div class="staff-category">
+                <div class="role-title-bar bar-admin">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+                    <span class="sep">|</span>
+                    <span>Администраторы</span>
+                </div>
+                <div class="staff-list">
+                    <div class="staff-row row-admin">
+                        <div class="row-info">
+                            <div class="row-top">
+                                <h3 class="staff-name">Creativer</h3>
+                                <span class="role-pill">🛠️ | Владелец</span>
+                            </div>
+                            <p class="staff-bio">Владелец и основатель сообщества, ютубер и стример. Отвечает за развитие сервера и проведение ивентов.</p>
+                        </div>
+                        <div class="discord-tag" onclick="копировать_тег('creativer_by')">@creativer_by</div>
+                    </div>
+
+                    <div class="staff-row row-admin">
+                        <div class="row-info">
+                            <div class="row-top">
+                                <h3 class="staff-name">Ředkvička</h3>
+                                <span class="role-pill">🛠️ | Заместитель</span>
+                            </div>
+                            <p class="staff-bio">Заместитель Creativer. Отвечает за работу модераторов и порядок в сообществе.</p>
+                        </div>
+                        <div class="discord-tag" onclick="копировать_тег('_inradish_')">@_inradish_</div>
+                    </div>
+
+                    <div class="staff-row row-admin">
+                        <div class="row-info">
+                            <div class="row-top">
+                                <h3 class="staff-name">MɾLαƚʋҽყƙα ツ</h3>
+                                <span class="role-pill">🛠️ | Тех. Админ / Куратор</span>
+                            </div>
+                            <p class="staff-bio">Технический администратор и куратор, отвечающий за персонал и развитие официального сайта.</p>
+                        </div>
+                        <div class="discord-tag" onclick="копировать_тег('mrlatveykaa')">@mrlatveykaa</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="staff-category">
+                <div class="role-title-bar bar-curator">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+                    <span class="sep">|</span>
+                    <span>Кураторы</span>
+                </div>
+                <div class="staff-list">
+                    <div class="staff-row row-curator">
+                        <div class="row-info">
+                            <div class="row-top">
+                                <h3 class="staff-name">MɾLαƚʋҽყƙα ツ</h3>
+                                <span class="role-pill">🛠️ | Куратор</span>
+                            </div>
+                            <p class="staff-bio">Курирует состав персонала, помогает новым сотрудникам и следит за активностью команды.</p>
+                        </div>
+                        <div class="discord-tag" onclick="копировать_тег('mrlatveykaa')">@mrlatveykaa</div>
+                    </div>
+
+                    <div class="staff-row row-curator">
+                        <div class="row-info">
+                            <div class="row-top">
+                                <h3 class="staff-name">Archi1337</h3>
+                                <span class="role-pill">🛠️ | Куратор</span>
+                            </div>
+                            <p class="staff-bio">Куратор персонала. Контролирует работу модерации и помогает в организации жизни сервера.</p>
+                        </div>
+                        <div class="discord-tag" onclick="копировать_тег('archi_is_eternal')">@archi_is_eternal</div>
+                    </div>
+
+                    <div class="staff-row row-curator">
+                        <div class="row-info">
+                            <div class="row-top">
+                                <h3 class="staff-name">DarikOfficial</h3>
+                                <span class="role-pill">🛠️ | Куратор</span>
+                            </div>
+                            <p class="staff-bio">Куратор персонала. Следит за дисциплиной в команде и качеством модерации на сервере.</p>
+                        </div>
+                        <div class="discord-tag" onclick="копировать_тег('darikofficial.')">@darikofficial.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="staff-category">
+                <div class="role-title-bar bar-srmod">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+                    <span class="sep">|</span>
+                    <span>Старшие Модераторы</span>
+                </div>
+                <div class="staff-list">
+                    <div class="staff-row row-srmod">
+                        <div class="row-info">
+                            <div class="row-top">
+                                <h3 class="staff-name">DarikOfficial</h3>
+                                <span class="role-pill">🛠️ | Старший Модератор</span>
+                            </div>
+                            <p class="staff-bio">Контролирует порядок в текстовых и голосовых каналах, помогает младшему составу.</p>
+                        </div>
+                        <div class="discord-tag" onclick="копировать_тег('darikofficial.')">@darikofficial.</div>
+                    </div>
+
+                    <div class="staff-row row-srmod">
+                        <div class="row-info">
+                            <div class="row-top">
+                                <h3 class="staff-name">Archi1337</h3>
+                                <span class="role-pill">🛠️ | Старший Модератор</span>
+                            </div>
+                            <p class="staff-bio">Опытный модератор, следит за соблюдением правил и разбирается в сложных ситуациях в чатах.</p>
+                        </div>
+                        <div class="discord-tag" onclick="копировать_тег('archi_is_eternal')">@archi_is_eternal</div>
+                    </div>
+
+                    <div class="staff-row row-srmod">
+                        <div class="row-info">
+                            <div class="row-top">
+                                <h3 class="staff-name">DH - Roman4ik.</h3>
+                                <span class="role-pill">🛠️ | Старший Модератор</span>
+                            </div>
+                            <p class="staff-bio">Следит за безопасностью общения на сервере и своевременно пресекает нарушения правил.</p>
+                        </div>
+                        <div class="discord-tag" onclick="копировать_тег('_itsroma222_')">@_itsroma222_</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="staff-category">
+                <div class="role-title-bar bar-helper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+                    <span class="sep">|</span>
+                    <span>Хелперы</span>
+                </div>
+                <div class="staff-list">
+                    <div class="staff-row row-helper">
+                        <div class="row-info">
+                            <div class="row-top">
+                                <h3 class="staff-name">DeepMish</h3>
+                                <span class="role-pill">🛠️ | Хелпер</span>
+                            </div>
+                            <p class="staff-bio">Помогает новым участникам освоиться на сервере и отвечает на вопросы в чатах.</p>
+                        </div>
+                        <div class="discord-tag" onclick="копировать_тег('mmsh979')">@mmsh979</div>
+                    </div>
+
+                    <div class="staff-row row-helper">
+                        <div class="row-info">
+                            <div class="row-top">
+                                <h3 class="staff-name">SnowStrife+</h3>
+                                <span class="role-pill">🛠️ | Хелпер</span>
+                            </div>
+                            <p class="staff-bio">Поддерживает дружелюбную атмосферу на сервере и следит за порядком в общении.</p>
+                        </div>
+                        <div class="discord-tag" onclick="копировать_тег('napastuje')">@napastuje</div>
+                    </div>
+
+                    <div class="staff-row row-helper">
+                        <div class="row-info">
+                            <div class="row-top">
+                                <h3 class="staff-name">Voyager</h3>
+                                <span class="role-pill">🛠️ | Хелпер</span>
+                            </div>
+                            <p class="staff-bio">Помогает игрокам с навигацией по серверу и следит за соблюдением базовых правил.</p>
+                        </div>
+                        <div class="discord-tag" onclick="копировать_тег('vgr_1')">@vgr_1</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <div class="sidebar-block">
+                <h3>Навигация</h3>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="aurora.html" class="nav-aurora">✦ Aurora Launcher</a></li>
+                    <li><a href="staff.html">Команда</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="socials.html">Соц сети</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="rules.html">Правила</a></li>
+                    <li><a href="apply.html">Подать заявку</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-block">
+                <h3>Хочешь в команду?</h3>
+                <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; margin: 0 0 12px 0;">Мы всегда рады активным и адекватным ребятам, готовым помогать проекту!</p>
+                <a href="apply.html" class="join-cta">Подать заявку →</a>
+            </div>
+        </aside>
+    </div>
+
+    <div class="toast-copy" id="toast-copy">✓ Никнейм скопирован!</div>
+
+    <footer><p>© 2026 <span class="accent">Creativer Community</span></p></footer>
+    <button class="up-btn" id="up-btn" onclick="наверх()">↑</button>
+    <div class="search-overlay" id="search-overlay"><button class="search-close" onclick="закрыть_поиск()">✕</button><div class="search-box"><input type="text" id="search-input" placeholder="Поиск по сайту..." oninput="искать()"><div id="search-results"></div></div></div>
+    <button class="bug-btn" onclick="открыть_баг()">🐞</button>
+    <div class="bug-overlay" id="bug-overlay"><div class="bug-box bug-box--center"><button class="bug-close" onclick="закрыть_баг()">✕</button><div class="bug-emoji">🐞</div><h2>Раздел в разработке</h2><p>Скоро здесь появится форма для отправки баг-репортов. Мы работаем над этим.</p></div></div>
+
+    <script>
+        function копировать_тег(tag) {
+            navigator.clipboard.writeText(tag);
+            var toast = document.getElementById("toast-copy");
+            toast.textContent = "✓ Ник @" + tag + " скопирован!";
+            toast.classList.add("show");
+            setTimeout(function() { toast.classList.remove("show"); }, 2500);
+        }
+        function открыть_меню(event) { event.stopPropagation(); document.getElementById("dropdown").classList.toggle("show"); }
+        document.addEventListener("click", function(event) { var dropdown = document.getElementById("dropdown"); var menuBtn = document.querySelector(".menu-btn"); if (dropdown && menuBtn && !dropdown.contains(event.target) && !menuBtn.contains(event.target)) { dropdown.classList.remove("show"); } });
+        function переключить_тему() { document.body.classList.toggle("dark"); var btn = document.getElementById("theme-btn"); if (document.body.classList.contains("dark")) { btn.textContent = "☀"; localStorage.setItem("тема", "тёмная"); } else { btn.textContent = "☾"; localStorage.setItem("тема", "светлая"); } }
+        if (localStorage.getItem("тема") === "светлая") { document.body.classList.remove("dark"); document.getElementById("theme-btn").textContent = "☾"; } else { document.body.classList.add("dark"); document.getElementById("theme-btn").textContent = "☀"; }
+        window.addEventListener("scroll", function() { var btn = document.getElementById("up-btn"); if (window.scrollY > 400) { btn.classList.add("show"); } else { btn.classList.remove("show"); } });
+        function наверх() { window.scrollTo({ top: 0, behavior: "smooth" }); }
+        function открыть_баг() { document.getElementById("bug-overlay").classList.add("show"); }
+        function закрыть_баг() { document.getElementById("bug-overlay").classList.remove("show"); }
+    </script>
+    <script src="search.js"></script>
+</body>
+</html>
