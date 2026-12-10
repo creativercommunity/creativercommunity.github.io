@@ -6,6 +6,7 @@
     <link rel="icon" type="image/png" href="logo.png">
     <title>Creativer Community — Подать заявку</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="winter.css">
     <style>
         :root {
             --aurora-cyan: #00f2fe;
@@ -20,7 +21,6 @@
             color: var(--text-light);
             font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             margin: 0;
-            overflow: hidden;
             transition: background 0.3s, color 0.3s;
         }
         header {
@@ -266,6 +266,76 @@
         body:not(.dark) header { background: rgba(255, 255, 255, 0.9); }
         body:not(.dark) .section, body:not(.dark) .list-box, body:not(.dark) .closed-box { background: #ffffff; border-color: #e2e8f0; }
         body:not(.dark) .closed-overlay { background: rgba(244, 247, 251, 0.65); }
+
+        .form-locked-banner {
+            backround: rgba(19, 23, 34, 0.92);
+            border: 1px solid var(--aurora-cyan);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.25);
+            border-radius: 14px;
+            padding: 18px 22px;
+            text-align: center;
+            margin-bottom: 22px;
+
+        }
+        .form-locked-banner h3 {
+            margin: 0 0 6px 0;
+            color: var(--aurora-cyan);
+            font-size: 1.15rem;
+
+        }
+        .form-locked-banner p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+
+        }
+        .form-locked-fields {
+            opacity: 0.55;
+            pointer-events: none;
+            user-select: none;
+        }
+        .sidebar-block {
+            backround: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+        }
+        .sidebar-block h3 {
+            margin-top: 0;
+            border-bottom: 2px solid;
+            border-image: linear-gradient(90deg, var(--aurora-cyan), transparent) 1;
+            padding-bottom: 10px;
+            display: inline-block;
+
+        }
+        .sidebar-block ul { list-style: none; padding: 0; margin: 0; }
+        .sidebar-block li a {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+
+        }
+        .sidebar-block li a:hover {
+            backround: rgba(0, 242, 254, 0.1);
+            color: var(--aurora-cyan);
+            padding-left: 16px;
+
+        }
+        .new-aurora {
+            color: var(--aurora-cyan) !important;
+            font-width: 700;
+            background: rgba(0, 242, 254, 0.06);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            margin: 4px 0;
+
+        }
+        .body:not(.dark) .sidebar-block { backround: #ffffff; border-color: #e2e8f0; }
     </style>
 </head>
 <body class="dark">
@@ -278,6 +348,7 @@
             <div class="dropdown" id="dropdown">
                 <a href="index.html">Главная</a>
                 <a href="aurora.html">✦ Aurora Launcher</a>
+                <a href="staff.html">Команда</a>
                 <a href="about.html">О нас</a>
                 <a href="socials.html">Соц сети</a>
                 <a href="faq.html">FAQ</a>
@@ -291,6 +362,8 @@
         <div class="banner-aurora"><div class="aurora"></div><div class="aurora2"></div></div>
         <h1>Подать заявку</h1>
         <p>Мы ищем усиление! Хочешь помогать развивать Creativer Community? Заполни заявку на модератора.</p>
+        <div class="main">
+            <div class="main-content">
     </section>
 
     <div class="apply-wrap">
@@ -353,74 +426,66 @@
         <div class="section">
             <div class="form-block">
                 <h2>Подай заявку <span>сейчас</span></h2>
-                <p class="form-desc">Заполни все обязательные поля. Поля, обозначенные <span class="req">*</span>, обязательны к заполнению.</p>
 
-                <div class="form-row">
-                    <div class="field"><label>Ваш Discord ID <span class="req">*</span></label><input type="text" id="discord_id" placeholder="Например: 123456789012345678"></div>
-                    <div class="field"><label>Возраст <span class="req">*</span></label><input type="number" id="возраст" placeholder="Например: 15" min="10" max="99"></div>
+                <div class="form-locked-banner">
+                    <h3>🔒 Приём заявок временно закрыт</h3>
+                    <p>Ты можешь заранее ознакомиться с вопросами анкеты ниже. Заполнение и отправка откроются с началом нового набора!</p>
                 </div>
 
-                <div class="form-row">
-                    <div class="field">
-                        <label>На какую роль подаёшь? <span class="req">*</span></label>
-                        <select id="роль">
-                            <option value="Модератор">Модератор</option>
-                        </select>
+                <div class="form-locked-fields">
+                    <div class="form-row">
+                        <div class="field"><label>Ваш Discord ID <span class="req">*</span></label><input type="text" id="discord_id" placeholder="Например: 123456789012345678" disabled></div>
+                        <div class="field"><label>Возраст <span class="req">*</span></label><input type="number" id="возраст" placeholder="Например: 15" min="10" max="99" disabled></div>
                     </div>
-                    <div class="field">
-                        <label>Сколько времени можешь уделять? <span class="req">*</span></label>
-                        <select id="время">
-                            <option value="">Выбери...</option>
-                            <option value="1-2 часа в день">1-2 часа в день</option>
-                            <option value="3-4 часа в день">3-4 часа в день</option>
-                            <option value="5-6 часов в день">5-6 часов в день</option>
-                            <option value="больше 6 часов в день">Больше 6 часов в день</option>
-                        </select>
-                    </div>
-                </div>
 
-                <div class="form-row">
-                    <div class="field">
-                        <label>Был ли опыт модерации? <span class="req">*</span></label>
-                        <select id="опыт_выбор">
-                            <option value="">Выбери...</option>
-                            <option value="Да, был опыт">Да, был опыт</option>
-                            <option value="Нет, но хочу научиться">Нет, но хочу научиться</option>
-                        </select>
+                    <div class="form-row">
+                        <div class="field">
+                            <label>На какую роль подаёшь? <span class="req">*</span></label>
+                            <select id="роль" disabled>
+                                <option value="Модератор">Модератор</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Сколько времени можешь уделять? <span class="req">*</span></label>
+                            <select id="время" disabled>
+                                <option value="">Выбери...</option>
+                                <option value="1-2 часа в день">1-2 часа в день</option>
+                                <option value="3-4 часа в день">3-4 часа в день</option>
+                                <option value="5-6 часов в день">5-6 часов в день</option>
+                                <option value="больше 6 часов в день">Больше 6 часов в день</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="field">
-                        <label>Как ты узнал о нас?</label>
-                        <select id="откуда">
-                            <option value="">Выбери...</option>
-                            <option value="YouTube">YouTube</option>
-                            <option value="TikTok">TikTok</option>
-                            <option value="Discord">Discord</option>
-                            <option value="Друзья">Друзья</option>
-                            <option value="Другое">Другое</option>
-                        </select>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label>Был ли опыт модерации? <span class="req">*</span></label>
+                            <select id="опыт_выбор" disabled>
+                                <option value="">Выбери...</option>
+                                <option value="Да, был опыт">Да, был опыт</option>
+                                <option value="Нет, но хочу научиться">Нет, но хочу научиться</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Как ты узнал о нас?</label>
+                            <select id="откуда" disabled>
+                                <option value="">Выбери...</option>
+                                <option value="YouTube">YouTube</option>
+                                <option value="TikTok">TikTok</option>
+                                <option value="Discord">Discord</option>
+                                <option value="Друзья">Друзья</option>
+                                <option value="Другое">Другое</option>
+                            </select>
+                        </div>
                     </div>
-                </div>
 
-                <div class="field">
-                    <label>Почему именно ты? <span class="req">*</span></label>
-                    <textarea id="почему" placeholder="Почему ты подходишь на роль модератора? Что тебя мотивирует?"></textarea>
-                </div>
+                    <div class="field">
+                        <label>Почему именно ты? <span class="req">*</span></label>
+                        <textarea id="почему" placeholder="Почему ты подходишь на роль модератора? Что тебя мотивирует?" disabled></textarea>
+                    </div>
 
-                <script src="https://cloudflare.com" async defer></script>
-                <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" style="margin-bottom: 20px;"></div>
-                
-                <button class="submit-btn" onclick="отправить_заявку()">Подать заявку на модератора</button>
-                <div class="message" id="сообщение"></div>
+                    <button class="submit-btn" disabled style="opacity: 0.6; cursor: not-allowed;">🔒 Отправка временно недоступна</button>
             </div>
-        </div>
-    </div>
-
-    <div class="closed-overlay">
-        <div class="closed-box">
-            <span class="closed-emoji">🔒</span>
-            <h2>Раздел готов, но пока что закрыт</h2>
-            <p>Набор в команду модераторов временно приостановлен. Следите за новостями в нашем Discord-сервере, чтобы не пропустить открытие заявок!</p>
-            <a href="index.html" class="closed-btn">← Вернуться на главную</a>
         </div>
     </div>
 
@@ -462,5 +527,6 @@
         }
     </script>
     <script src="search.js"></script>
+    <script src="winter.js"></script>
 </body>
 </html>

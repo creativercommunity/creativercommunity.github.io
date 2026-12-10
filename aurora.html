@@ -6,6 +6,7 @@
     <link rel="icon" type="image/png" href="logo.png">
     <title>Aurora Launcher</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="winter.css">
     <style>
         :root {
             --aurora-cyan: #00f2fe;
@@ -270,6 +271,7 @@
             <button class="menu-btn" onclick="открыть_меню(event)">☰</button>
             <div class="dropdown" id="dropdown">
                 <a href="index.html" class="active">Главная</a>
+                <li><a href="aurora.html" class="nav-aurora">✦ Aurora Launcher</a></li>
                 <a href="about.html">О нас</a>
                 <a href="socials.html">Соц сети</a>
                 <a href="faq.html">FAQ</a>
@@ -409,5 +411,6 @@
         function закрыть_faq() { document.getElementById("faq-overlay").classList.remove("show"); }
     </script>
     <script src="search.js"></script>
+    <script src="winter.js"></script>
 </body>
 </html>
