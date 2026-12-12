@@ -260,6 +260,442 @@
         body:not(.dark) .card { background: #f8fafc; border-color: #e2e8f0; }
         body:not(.dark) .card h4, body:not(.dark) .faq-modal-box h3 { color: var(--aurora-purple); }
         body:not(.dark) .download-card { background: #f8fafc; }
+
+        /* Блок безопасности Aurora Shield */
+        .shield-box {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.06), rgba(16, 185, 129, 0.08));
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .shield-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .shield-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: #34d399;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
+        }
+        .shield-header h2 {
+            margin: 0;
+            color: #34d399;
+            border: none;
+            padding: 0;
+            font-size: 1.45rem;
+        }
+        .shield-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .shield-item {
+            background: rgba(11, 13, 20, 0.6);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+        }
+        .shield-item h4 {
+            margin: 0 0 6px 0;
+            color: #6ee7b7;
+            font-size: 0.98rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .shield-item p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.45;
+        }
+
+        /* Блок системных требований */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+            margin-top: 16px;
+        }
+        .spec-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 20px;
+            transition: 0.3s;
+        }
+        .spec-card.rec {
+            border-color: rgba(0, 242, 254, 0.35);
+            background: linear-gradient(145deg, rgba(0, 242, 254, 0.04), rgba(138, 43, 226, 0.05));
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.1);
+        }
+        .spec-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .spec-badge.min { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+        .spec-badge.rec { background: rgba(0, 242, 254, 0.15); color: var(--aurora-cyan); border: 1px solid rgba(0, 242, 254, 0.4); }
+        .spec-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .spec-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.9rem;
+        }
+        .spec-list li:last-child { border-bottom: none; padding-bottom: 0; }
+        .spec-list span { color: var(--text-muted); }
+        .spec-list strong { color: var(--text-light); text-align: right; }
+        .spec-card.rec .spec-list strong { color: #7dd3fc; }
+
+        body:not(.dark) .shield-box { background: #ecfdf5; border-color: #a7f3d0; }
+        body:not(.dark) .shield-item { background: #ffffff; border-color: #d1fae5; }
+        body:not(.dark) .shield-item h4 { color: #059669; }
+        body:not(.dark) .spec-card { background: #f8fafc; border-color: #e2e8f0; }
+        body:not(.dark) .spec-list strong { color: #0f172a; }
+
+        /* Интерактивный предпросмотр интерфейса лаунчера */
+        .preview-window {
+            background: #090c14;
+            border: 1px solid rgba(0, 242, 254, 0.35);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 242, 254, 0.15);
+        }
+                /* Сочный редизайн макета Aurora Launcher */
+        .al-window {
+            background: #0d1017;
+            border: 1px solid rgba(124, 92, 255, 0.4);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(124, 92, 255, 0.18);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+        .al-titlebar {
+            background: #090b10;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .al-dots { display: flex; gap: 7px; }
+        .al-dot { width: 11px; height: 11px; border-radius: 50%; }
+        .al-caption { font-size: 0.78rem; color: #64748b; font-weight: 700; letter-spacing: 0.6px; }
+        .al-layout {
+            display: grid;
+            grid-template-columns: 165px 1fr;
+            min-height: 360px;
+        }
+        .al-sidebar {
+            background: #11141f;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 18px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .al-brand { padding: 0 8px 16px 8px; }
+        .al-brand-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #8b5cf6, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+        .al-brand-sub { font-size: 0.75rem; color: #64748b; }
+        .al-nav-group { font-size: 0.7rem; color: #475569; font-weight: 700; text-transform: uppercase; padding: 10px 10px 4px 10px; letter-spacing: 0.5px; }
+        .al-tab {
+            white-space: nowrap;
+            width: 100%;
+            background: transparent;
+            border: 1px solid transparent;
+            color: #94a3b8;
+            text-align: left;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 3px;
+        }
+        .al-tab:hover { background: rgba(255, 255, 255, 0.04); color: #f8fafc; }
+        .al-tab.active {
+            background: linear-gradient(90deg, rgba(124, 92, 255, 0.2), rgba(0, 242, 254, 0.08));
+            border-color: rgba(124, 92, 255, 0.45);
+            color: #a78bfa;
+            box-shadow: 0 0 15px rgba(124, 92, 255, 0.15);
+        }
+        .al-profile-pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 9px 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .al-ava {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c5cff, #4f46e5);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .al-prof-name { font-size: 0.84rem; font-weight: 700; color: #f1f5f9; display: block; }
+        .al-prof-stat { font-size: 0.72rem; color: #64748b; display: block; }
+        .al-main {
+            padding: 24px;
+            background: radial-gradient(circle at 90% 10%, rgba(124, 92, 255, 0.12), transparent 55%);
+        }
+        .al-pane { display: none; animation: alFade 0.22s ease; }
+        .al-pane.active { display: block; }
+        @keyframes alFade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .al-top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+        .al-top-bar h3 { margin: 0; font-size: 1.35rem; color: #fff; }
+        .al-actions { display: flex; gap: 8px; }
+        .al-btn-purple {
+            background: linear-gradient(90deg, #7c5cff, #6366f1);
+            border: none;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(124, 92, 255, 0.4);
+            transition: 0.2s;
+            white-space: nowrap;
+
+        }
+        .al-btn-purple:hover { transform: translateY(-1px); box-shadow: 0 0 22px rgba(124, 92, 255, 0.75); }
+        .al-btn-dark {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            white-space: nowrap;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .al-instance {
+            background: #151926;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 10px;
+            transition: 0.25s;
+        }
+        .al-instance:hover { border-color: rgba(124, 92, 255, 0.45); transform: translateX(3px); }
+        .al-inst-left { display: flex; align-items: center; gap: 12px; }
+        .al-inst-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(124, 92, 255, 0.14);
+            border: 1px solid rgba(124, 92, 255, 0.35);
+            color: #a78bfa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        .al-inst-name { font-weight: 700; color: #f8fafc; font-size: 0.98rem; display: block; }
+        .al-inst-meta { font-size: 0.78rem; color: #64748b; }
+        .al-inst-meta span { color: #38bdf8; font-weight: 600; }
+        .al-search-row { display: flex; gap: 8px; margin-bottom: 16px; }
+        .al-input {
+            flex: 1;
+            background: #151926;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 9px 12px;
+            color: #fff;
+            font-size: 0.85rem;
+            outline: none;
+        }
+        .al-input:focus { border-color: #7c5cff; }
+        .al-card-box {
+            background: #151926;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .al-setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.88rem;
+            color: #cbd5e1;
+        }
+        .al-setting-row:last-child { border-bottom: none; }
+        .al-badge-val { background: #0d1017; border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px 12px; border-radius: 7px; color: #a78bfa; font-weight: 600; font-size: 0.82rem; }
+        .al-launch-toast {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: rgba(124, 92, 255, 0.15);
+            border: 1px solid #7c5cff;
+            color: #c4b5fd;
+            font-size: 0.84rem;
+            font-weight: 600;
+            display: none;
+        }
+        @media (max-width: 680px) {
+            .al-layout { grid-template-columns: 1fr; }
+            .al-sidebar { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+        }
+        /* Стили для макета концепта */
+        .preview-window {
+            background: #090c14;
+            border: 1px solid rgba(0, 242, 254, 0.35);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 242, 254, 0.15);
+        }
+        .preview-titlebar {
+            background: #0f1320;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .preview-dots { display: flex; gap: 7px; }
+        .preview-dot { width: 11px; height: 11px; border-radius: 50%; }
+        .dot-r { background: #ff5f56; }
+        .dot-y { background: #ffbd2e; }
+        .dot-g { background: #27c93f; }
+        .preview-caption { font-size: 0.8rem; color: #64748b; font-weight: 600; letter-spacing: 0.5px; }
+        .preview-body {
+            display: grid;
+            grid-template-columns: 165px 1fr;
+            min-height: 230px;
+        }
+        .preview-sidebar {
+            background: rgba(255, 255, 255, 0.02);
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 14px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .preview-tab {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #94a3b8;
+            text-align: left;
+            padding: 9px 10px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        .preview-tab:hover { background: rgba(255, 255, 255, 0.04); color: #fff; }
+        .preview-tab.active {
+            background: rgba(0, 242, 254, 0.12);
+            border-color: rgba(0, 242, 254, 0.35);
+            color: var(--aurora-cyan);
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.15);
+        }
+        .preview-screen {
+            padding: 20px;
+            background: radial-gradient(circle at 80% 20%, rgba(138, 43, 226, 0.15), transparent 60%);
+            min-width: 0;
+        }
+        .preview-pane { display: none; animation: fadeTab 0.25s ease; }
+        .preview-pane.active { display: block; }
+        .preview-pane h4 { margin: 0 0 8px 0; font-size: 1.15rem; color: #fff; }
+        .preview-pane p { margin: 0 0 16px 0; color: #94a3b8; font-size: 0.88rem; line-height: 1.5; }
+        .mock-launch-bar {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .mock-version { font-size: 0.84rem; color: #cbd5e1; font-weight: 600; }
+        .mock-version span { color: var(--aurora-cyan); }
+        .mock-play-btn {
+            background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple));
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.82rem;
+            white-space: nowrap;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.45);
+        }
+        .mock-mods { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; }
+        .mock-mod-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.84rem;
+            color: #e2e8f0;
+        }
+        .mock-mod-item span { display: block; color: var(--aurora-cyan); font-size: 0.76rem; margin-top: 4px; }
+        @media (max-width: 600px) {
+            .preview-body { grid-template-columns: 1fr; }
+            .preview-sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+        }
     </style>
 </head>
 <body class="dark">
@@ -286,13 +722,14 @@
         <p>Добро пожаловать на страницу Aurora Launcher! Читай описание ниже.</p>
         <a href="#download-section" class="hero-btn">Перейти к загрузке ↓</a>
     </section>
-    <div class="main">
+<div class="main">
         <div class="main-content">
             <div class="content-block">
                 <h2>Что такое Aurora Launcher?</h2>
                 <p>Мы создаем лаунчер игры Minecraft без вирусов, майнеров и лишней рекламы.</p>
                 <p>Наша цель — сделать запуск любимой игры простым, быстрым и безопасным для каждого.</p>
             </div>
+
             <div class="content-block">
                 <h2>Что там будет</h2>
                 <div class="cards">
@@ -318,6 +755,7 @@
                     </div>
                 </div>
             </div>
+
             <div class="content-block" id="download-section">
                 <h2>Скачать Aurora Launcher</h2>
                 <div class="download-grid">
@@ -341,13 +779,245 @@
                     </div>
                 </div>
             </div>
+
+            <div class="shield-box">
+                <div class="shield-header">
+                    <div class="shield-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                    </div>
+                    <h2>Защита Aurora Shield</h2>
+                </div>
+                <p style="color: var(--text-muted); margin: 0; line-height: 1.55;">Мы знаем, как много в сети заражённых сборок и лаунчеров. Безопасность твоего компьютера и аккаунта — наш главный приоритет.</p>
+                <div class="shield-grid">
+                    <div class="shield-item">
+                        <h4>✓ Чистый код</h4>
+                        <p>Никаких скрытых майнеров, стиллеров, троянов и фоновых процессов.</p>
+                    </div>
+                    <div class="shield-item">
+                        <h4>✓ Проверка модов</h4>
+                        <p>Каждая сборка и модификация вручную тестируется перед добавлением в базу.</p>
+                    </div>
+                    <div class="shield-item">
+                        <h4>✓ Без навязчивой рекламы</h4>
+                        <p>Никаких всплывающих баннеров, сторонних установщиков и вирусных ссылок.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h2>Системные требования</h2>
+                <p style="color: var(--text-muted); margin: 0;">Лаунчер написан с упором на лёгкость и оптимизацию, поэтому запустится даже на старых ПК и ноутбуках.</p>
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <span class="spec-badge min">Минимальные</span>
+                        <ul class="spec-list">
+                            <li><span>Система:</span> <strong>Windows 10 (x64)</strong></li>
+                            <li><span>Процессор:</span> <strong>Intel Core i3 / AMD Ryzen 3</strong></li>
+                            <li><span>Оперативная память:</span> <strong>4 ГБ ОЗУ</strong></li>
+                            <li><span>Видеокарта:</span> <strong>Встроенная (OpenGL 3.3+)</strong></li>
+                            <li><span>Место на диске:</span> <strong>От 2 ГБ</strong></li>
+                        </ul>
+                    </div>
+                    <div class="spec-card rec">
+                        <span class="spec-badge rec">Рекомендуемые</span>
+                        <ul class="spec-list">
+                            <li><span>Система:</span> <strong>Windows 10 / 11 (x64)</strong></li>
+                            <li><span>Процессор:</span> <strong>Intel Core i5 / AMD Ryzen 5+</strong></li>
+                            <li><span>Оперативная память:</span> <strong>8–16 ГБ ОЗУ</strong></li>
+                            <li><span>Видеокарта:</span> <strong>GTX 1050 / RX 560 или лучше</strong></li>
+                            <li><span>Место на диске:</span> <strong>От 5 ГБ (SSD)</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h2>Предпросмотр интерфейса</h2>
+                <p style="color: var(--text-muted); margin: 0;">Покликай по разделам реального интерфейса <strong>Aurora Launcher</strong> — от запуска сборок до каталога модов Modrinth и настроек памяти.</p>
+                
+                <div class="al-window">
+                    <div class="al-titlebar">
+                        <div class="al-dots">
+                            <span class="al-dot" style="background:#ff5f56;"></span>
+                            <span class="al-dot" style="background:#ffbd2e;"></span>
+                            <span class="al-dot" style="background:#27c93f;"></span>
+                        </div>
+                        <span class="al-caption">AURORA LAUNCHER — v1.0.0 BETA</span>
+                    </div>
+
+                    <div class="al-layout">
+                        <div class="al-sidebar">
+                            <div>
+                                <div class="al-brand">
+                                    <span class="al-brand-title">AURORA</span>
+                                    <span class="al-brand-sub">Лаунчер Minecraft</span>
+                                </div>
+                                <div class="al-nav-group">Библиотека</div>
+                                <button class="al-tab active" onclick="переключить_вкладку(this, 'al-instances')">📦 Экземпляры</button>
+                                <button class="al-tab" onclick="переключить_вкладку(this, 'al-mods')">🧩 Каталог модов</button>
+                                <button class="al-tab" onclick="переключить_вкладку(this, 'al-accounts')">👤 Аккаунты</button>
+                                <button class="al-tab" onclick="переключить_вкладку(this, 'al-news')">📰 Новости</button>
+
+                                <div class="al-nav-group">Инструменты</div>
+                                <button class="al-tab" onclick="переключить_вкладку(this, 'al-settings')">⚙️ Настройки</button>
+                                <button class="al-tab" onclick="переключить_вкладку(this, 'al-about')">✦ Об Aurora</button>
+                            </div>
+
+                            <div class="al-profile-pill">
+                                <div class="al-ava">P</div>
+                                <div>
+                                    <span class="al-prof-name">Игрок</span>
+                                    <span class="al-prof-stat">● Оффлайн</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="al-main">
+                            <div class="al-pane active" id="al-instances">
+                                <div class="al-top-bar">
+                                    <h3>Экземпляры</h3>
+                                    <div class="al-actions">
+                                        <button class="al-btn-purple" onclick="демо_запуск('Создание нового экземпляра...')">+ Новый экземпляр</button>
+                                        <button class="al-btn-dark" onclick="демо_запуск('Мастер создания сервера...')">🖥️ Новый сервер</button>
+                                    </div>
+                                </div>
+                                <div class="al-instance">
+                                    <div class="al-inst-left">
+                                        <div class="al-inst-icon">🌐</div>
+                                        <div>
+                                            <span class="al-inst-name">survival</span>
+                                            <span class="al-inst-meta"><span>fabric</span> • 1.21.4 • 0 мин</span>
+                                        </div>
+                                    </div>
+                                    <button class="al-btn-purple" onclick="демо_запуск('Запуск survival (Fabric 1.21.4)... Проверка ассетов Mojang ✓')">▶ Играть</button>
+                                </div>
+                                <div class="al-instance">
+                                    <div class="al-inst-left">
+                                        <div class="al-inst-icon">🧱</div>
+                                        <div>
+                                            <span class="al-inst-name">creative</span>
+                                            <span class="al-inst-meta"><span>vanilla</span> • 1.20.1 • 0 мин</span>
+                                        </div>
+                                    </div>
+                                    <button class="al-btn-purple" onclick="демо_запуск('Запуск creative (Vanilla 1.20.1)... Подготовка JVM ✓')">▶ Играть</button>
+                                </div>
+                                <div class="al-launch-toast" id="al-demo-toast"></div>
+                            </div>
+
+                            <div class="al-pane" id="al-mods">
+                                <div class="al-top-bar"><h3>Каталог модов (Modrinth)</h3></div>
+                                <div class="al-search-row">
+                                    <input type="text" class="al-input" value="Sodium" readonly>
+                                    <span class="al-badge-val" style="display:flex;align-items:center;">1.21.11</span>
+                                    <button class="al-btn-purple">Найти</button>
+                                </div>
+                                <div class="al-instance">
+                                    <div class="al-inst-left">
+                                        <div class="al-inst-icon">⚡</div>
+                                        <div>
+                                            <span class="al-inst-name">Sodium</span>
+                                            <span class="al-inst-meta">Максимальный буст FPS и оптимизация рендера • <span>Modrinth</span></span>
+                                        </div>
+                                    </div>
+                                    <button class="al-btn-purple">Установить</button>
+                                </div>
+                                <div class="al-instance">
+                                    <div class="al-inst-left">
+                                        <div class="al-inst-icon">✨</div>
+                                        <div>
+                                            <span class="al-inst-name">Iris Shaders</span>
+                                            <span class="al-inst-meta">Поддержка современных шейдеров для Fabric • <span>Modrinth</span></span>
+                                        </div>
+                                    </div>
+                                    <button class="al-btn-purple">Установить</button>
+                                </div>
+                            </div>
+
+                            <div class="al-pane" id="al-accounts">
+                                <div class="al-top-bar"><h3>Аккаунты</h3></div>
+                                <div class="al-instance">
+                                    <div class="al-inst-left">
+                                        <div class="al-ava" style="width:40px;height:40px;font-size:1rem;">P</div>
+                                        <div>
+                                            <span class="al-inst-name">Player</span>
+                                            <span class="al-inst-meta">Offline debug account • Активен</span>
+                                        </div>
+                                    </div>
+                                    <span class="al-badge-val">✓ Выбран</span>
+                                </div>
+                                <div class="al-card-box" style="margin-top:24px;">
+                                    <strong style="color:#fff;display:block;margin-bottom:10px;font-size:0.92rem;">Создать новый профиль</strong>
+                                    <div class="al-search-row" style="margin-bottom:0;">
+                                        <input type="text" class="al-input" placeholder="Имя игрока">
+                                        <button class="al-btn-purple">+ Создать профиль</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="al-pane" id="al-news">
+                                <div class="al-top-bar"><h3>Новости</h3></div>
+                                <div class="al-card-box">
+                                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                                        <strong style="color:#a78bfa;font-size:1rem;">Aurora Launcher обновление 1.0.1</strong>
+                                        <span style="color:#64748b;font-size:0.8rem;">Сегодня</span>
+                                    </div>
+                                    <p style="color:#cbd5e1;font-size:0.85rem;margin:0 0 8px 0;"><strong>Исправления:</strong></p>
+                                    <ul style="color:#94a3b8;font-size:0.82rem;padding-left:18px;margin:0;line-height:1.6;">
+                                        <li>Повышена надёжность работы оверлея (Ctrl+Shift+O).</li>
+                                        <li>Оверлей больше не перехватывает фокус у игры.</li>
+                                        <li>Проверка доступной версии через GitHub Releases.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="al-pane" id="al-settings">
+                                <div class="al-top-bar"><h3>Настройки — Среда запуска</h3></div>
+                                <div class="al-card-box" style="margin-bottom:16px;">
+                                    <div class="al-setting-row">
+                                        <span class="al-setting-label">Язык интерфейса</span>
+                                        <span class="al-badge-val">Русский</span>
+                                    </div>
+                                    <div class="al-setting-row">
+                                        <span class="al-setting-label">Java runtime</span>
+                                        <span class="al-badge-val">Автоматически</span>
+                                    </div>
+                                    <div class="al-setting-row">
+                                        <span class="al-setting-label">Память JVM (МБ)</span>
+                                        <span class="al-badge-val">2048 МБ</span>
+                                    </div>
+                                    <div class="al-setting-row">
+                                        <span class="al-setting-label">Авто-починка файлов</span>
+                                        <span class="al-badge-val" style="color:#27c93f;">✓ Включено</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="al-pane" id="al-about">
+                                <div class="al-top-bar"><h3>О проекте</h3></div>
+                                <div class="al-card-box">
+                                    <p style="color:#cbd5e1;font-size:0.85rem;margin:0 0 12px 0;line-height:1.6;">
+                                        <strong style="color:#a78bfa;">Безопасность:</strong> Aurora Launcher скачивает файлы игры напрямую с официальных серверов Mojang.
+                                    </p>
+                                    <p style="color:#cbd5e1;font-size:0.85rem;margin:0 0 12px 0;line-height:1.6;">
+                                        <strong style="color:#a78bfa;">Стек технологий:</strong> Python 3.13 • CustomTkinter • Requests • Java + Subprocess
+                                    </p>
+                                    <p style="color:#cbd5e1;font-size:0.85rem;margin:0;line-height:1.6;">
+                                        <strong style="color:#a78bfa;">Разработчик:</strong> Сотрудник Creativer Community
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
+
         <aside class="sidebar">
             <div class="sidebar-block">
                 <h3>Навигация</h3>
                 <ul>
                     <li><a href="index.html">Главная</a></li>
-                    <a href="aurora.html">✦ Aurora Launcher</a>
+                    <li><a href="aurora.html" class="nav-aurora">✦ Aurora Launcher</a></li>
                     <li><a href="staff.html">Команда</a></li>
                     <li><a href="about.html">О нас</a></li>
                     <li><a href="socials.html">Соц сети</a></li>
@@ -359,18 +1029,18 @@
             <div class="sidebar-block">
                 <h3>Соц сети</h3>
                 <ul>
-                    <li><a href="https://youtube.com" target="_blank">YouTube</a></li>
-                    <li><a href="https://tiktok.com" target="_blank">TikTok</a></li>
-                    <li><a href="https://discord.gg/UmvfayWC74" target="_blank">Discord</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">TikTok</a></li>
+                    <li><a href="#">Discord</a></li>
                 </ul>
             </div>
             <div class="sidebar-block">
                 <h3>FAQ — Частые вопросы</h3>
                 <ul>
-                    <li><a href="#" onclick="открыть_faq(event, 0)">Что такое Aurora Launcher?</a></li>
-                    <li><a href="#" onclick="открыть_faq(event, 1)">Безопасен ли лаунчер?</a></li>
-                    <li><a href="#" onclick="открыть_faq(event, 2)">Что за Discord-сервер?</a></li>
-                    <li><a href="#" onclick="открыть_faq(event, 3)">Как попасть на бета-тест?</a></li>
+                    <li><a href="#">Что такое Aurora Launcher?</a></li>
+                    <li><a href="#">Безопасен ли лаунчер?</a></li>
+                    <li><a href="#">Что за Discord-сервер?</a></li>
+                    <li><a href="#">Как попасть на бета-тест?</a></li>
                 </ul>
             </div>
         </aside>
@@ -409,6 +1079,20 @@
             document.getElementById("faq-overlay").classList.add("show");
         }
         function закрыть_faq() { document.getElementById("faq-overlay").classList.remove("show"); }
+                function переключить_вкладку(btn, tabId) {
+            document.querySelectorAll(".preview-tab").forEach(t => t.classList.remove("active"));
+            document.querySelectorAll(".preview-pane").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById(tabId).classList.add("active");
+        }
+                function переключить_вкладку(btn, tabId) {
+            document.querySelectorAll(".al-tab").forEach(t => t.classList.remove("active"));
+            document.querySelectorAll(".al-pane").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            const target = document.getElementById(tabId);
+            if (target) target.classList.add("active");
+        }
+
     </script>
     <script src="search.js"></script>
     <script src="winter.js"></script>
