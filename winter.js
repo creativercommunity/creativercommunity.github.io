@@ -11,6 +11,13 @@ document.addEventListener("DOMContentLoaded", function () {
         document.body.appendChild(garland);
     }
 
+    if (!document.querySelector('meta[name="viewport"]')) {
+        const meta = document.createElement("meta");
+        meta.name = "viewport";
+        meta.content = "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no";
+        document.head.appendChild(meta);
+    }
+
 const isHomePage = window.location.pathname.endsWith("index.html") || window.location.pathname === "/" || window.location.pathname.endsWith("/");
     const mainContent = document.querySelector(".main-content");
     if (isHomePage && mainContent && !document.querySelector(".winter-banner-card")) {
